@@ -14,13 +14,14 @@ import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { useCursorGlow } from "@/hooks/use-cursor-glow";
+import { HOME_SEO, organizationLd } from "@/content/seo-pages";
+import { SeoLinks } from "@/components/site/SeoLinks";
 
 const Index = () => {
   useCursorGlow();
   useEffect(() => {
-    document.title = "aXory — Sistemas web que trabajan por ti";
-    const desc =
-      "aXory diseña sistemas web inteligentes y automatización con IA para negocios que quieren crecer: presencia digital premium, reservas online y agentes IA 24/7.";
+    document.title = HOME_SEO.title;
+    const desc = HOME_SEO.description;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", desc);
     else {
@@ -36,15 +37,7 @@ const Index = () => {
     const script = document.createElement("script");
     script.id = ldId;
     script.type = "application/ld+json";
-    script.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      name: "aXory",
-      description: desc,
-      url: "https://axory.es/",
-      email: "hola@axory.es",
-      areaServed: ["ES", "EU", "LATAM"],
-    });
+    script.text = JSON.stringify(organizationLd);
     document.head.appendChild(script);
   }, []);
 
@@ -62,6 +55,7 @@ const Index = () => {
       <LeadMagnet />
       <FAQ />
       <Contact />
+      <SeoLinks />
       <Footer />
       <WhatsAppFab />
     </main>

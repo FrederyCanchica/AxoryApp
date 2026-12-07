@@ -7,6 +7,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { I18nProvider } from "@/lib/i18n";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import SeoLanding from "./pages/SeoLanding.tsx";
+import { seoPages } from "./content/seo-pages";
 import TattooDemo from "./pages/demos/TattooDemo.tsx";
 import BarberDemo from "./pages/demos/BarberDemo.tsx";
 import LocalDemo from "./pages/demos/LocalDemo.tsx";
@@ -35,6 +37,31 @@ const CanonicalSync = () => {
   return null;
 };
 
+export const AppRoutes = () => (
+    <Routes>
+      <Route path="/" element={<Index />} />
+      {seoPages.map((p) => (
+        <Route key={p.slug} path={`/${p.slug}`} element={<SeoLanding slug={p.slug} />} />
+      ))}
+      <Route path="/demos/tattoo" element={<TattooDemo />} />
+      <Route path="/demos/barber" element={<BarberDemo />} />
+      <Route path="/demos/local" element={<LocalDemo />} />
+      <Route path="/demos/taller-mecanico" element={<MechanicDemo />} />
+      <Route path="/demos/gestoria-pro" element={<LegalDemo />} />
+      <Route path="/demos/restaurante-gourmet" element={<RestaurantDemo />} />
+      <Route path="/demos/centro-estetica" element={<BeautyDemo />} />
+      <Route path="/demos/despacho-legal" element={<LegalPardoDemo />} />
+      <Route path="/demos/clinica-vital" element={<ClinicLayout />}>
+        <Route index element={<ClinicHome />} />
+        <Route path="nosotros" element={<ClinicAbout />} />
+        <Route path="servicios" element={<ClinicServices />} />
+        <Route path="faq" element={<ClinicFaq />} />
+        <Route path="panel" element={<ClinicDashboard />} />
+      </Route>
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+);
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <I18nProvider>
@@ -43,25 +70,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <CanonicalSync />
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/demos/tattoo" element={<TattooDemo />} />
-            <Route path="/demos/barber" element={<BarberDemo />} />
-            <Route path="/demos/local" element={<LocalDemo />} />
-            <Route path="/demos/taller-mecanico" element={<MechanicDemo />} />
-            <Route path="/demos/gestoria-pro" element={<LegalDemo />} />
-            <Route path="/demos/restaurante-gourmet" element={<RestaurantDemo />} />
-            <Route path="/demos/centro-estetica" element={<BeautyDemo />} />
-            <Route path="/demos/despacho-legal" element={<LegalPardoDemo />} />
-            <Route path="/demos/clinica-vital" element={<ClinicLayout />}>
-              <Route index element={<ClinicHome />} />
-              <Route path="nosotros" element={<ClinicAbout />} />
-              <Route path="servicios" element={<ClinicServices />} />
-              <Route path="faq" element={<ClinicFaq />} />
-              <Route path="panel" element={<ClinicDashboard />} />
-            </Route>
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <AppRoutes />
         </BrowserRouter>
       </TooltipProvider>
     </I18nProvider>
