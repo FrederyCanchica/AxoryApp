@@ -682,3 +682,33 @@
   .demo-card:hover .demo-card-img { transform: none; }
   .demo-panel { transform: translateY(0); }
 }
+
+/* ============================================================
+   Hero claro — fondo crema cálido, naranja solo como acento
+============================================================ */
+.hero-light {
+  background:
+    radial-gradient(60% 55% at 85% 10%, rgba(252, 163, 17, 0.16), transparent 70%),
+    radial-gradient(50% 50% at 10% 90%, rgba(20, 33, 61, 0.07), transparent 70%),
+    #FBF8F3;
+}
+.hero-light .hero-orb-1 {
+  background: rgba(252, 163, 17, 0.18);
+}
+.hero-light .hero-cursor-layer {
+  background: radial-gradient(
+    700px circle at var(--cursor-x, -200px) var(--cursor-y, -200px),
+    rgba(252, 163, 17, 0.12),
+    transparent 45%
+  );
+}
+.hero-light .hero-title:hover {
+  text-shadow: none;
+}
+/* Naranja más oscuro para que la palabra acento tenga contraste sobre crema */
+.hero-light .hero-shimmer {
+  background: linear-gradient(90deg, #D97F00, #F29A0F, #D97F00);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+          background-clip: text;
+}

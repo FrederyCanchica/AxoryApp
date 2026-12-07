@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { ArrowDownRight, Zap, Bot, CalendarDays } from "lucide-react";
 import { useMagneticEffect } from "@/hooks/use-magnetic";
-import { BorderBeam } from "./BorderBeam";
 
 export const Hero = () => {
   const { t } = useI18n();
@@ -38,7 +37,7 @@ export const Hero = () => {
   })();
 
   return (
-    <section className="hero-glow-section noise-overlay relative min-h-screen bg-carbon text-bone overflow-hidden pt-24 md:pt-28 pb-16" style={{ minHeight: "94vh" }}>
+    <section className="hero-glow-section hero-light relative min-h-screen text-graphite overflow-hidden pt-24 md:pt-28 pb-16" style={{ minHeight: "94vh" }}>
 
       {/* Glow layer */}
       <div ref={glowLayerRef} aria-hidden className="hero-cursor-layer" />
@@ -61,7 +60,7 @@ export const Hero = () => {
       <div className="container-editorial relative z-10 flex flex-col items-center text-center w-full justify-center pt-48 pb-20">
 
         <h1
-          className="hero-title font-display text-balance text-bone"
+          className="hero-title font-display text-balance text-graphite"
           style={{
             fontSize: "clamp(48px, 6.5vw, 88px)",
             lineHeight: 0.95,
@@ -81,21 +80,20 @@ export const Hero = () => {
         </h1>
 
         <p
-          className="mt-8 text-base md:text-lg text-center"
-          style={{ color: "#E5E5E5", maxWidth: 480, lineHeight: 1.6 }}
+          className="mt-8 text-base md:text-lg text-center text-graphite/75"
+          style={{ maxWidth: 480, lineHeight: 1.6 }}
         >
           {t("hero.subtitle")}
         </p>
 
-        <div className="mt-10 flex flex-wrap gap-12 justify-center">
-          <Button asChild variant="oxblood" size="xl" className="has-beam">
+        <div className="mt-10 flex flex-wrap gap-4 justify-center">
+          <Button asChild variant="pill" size="pill">
             <a ref={cta1Ref} href="#solutions">
-              <BorderBeam />
               {t("hero.cta1")}
               <ArrowDownRight className="ml-1" />
             </a>
           </Button>
-          <Button asChild variant="editorialBone" size="xl">
+          <Button asChild variant="pillOutline" size="pill">
             <a ref={cta2Ref} href="#contact">
               {t("hero.cta2")}
             </a>

@@ -5,7 +5,6 @@ import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useMagneticEffect } from "@/hooks/use-magnetic";
-import { BorderBeam } from "./BorderBeam";
 
 export const Navbar = () => {
   const { t, lang, setLang } = useI18n();
@@ -35,13 +34,13 @@ export const Navbar = () => {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-carbon/85 backdrop-blur-md",
-        scrolled ? "border-b border-bone/10" : "border-b border-transparent",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-[#FBF8F3]/90 backdrop-blur-md",
+        scrolled ? "border-b border-graphite/10" : "border-b border-transparent",
       )}
     >
       <div className="container-editorial flex h-16 md:h-20 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group" aria-label="aXory">
-          <span className="font-display text-bone text-xl md:text-2xl tracking-tight">
+          <span className="font-display text-graphite text-xl md:text-2xl tracking-tight">
             a<span className="text-oxblood">X</span>ory
           </span>
         </Link>
@@ -51,7 +50,7 @@ export const Navbar = () => {
             <a
               key={l.href}
               href={l.href}
-              className="font-mono text-[11px] uppercase tracking-[0.18em] transition-colors text-bone/80 hover:text-oxblood"
+              className="text-[14px] font-medium transition-colors text-graphite/75 hover:text-oxblood-glow"
             >
               {l.label}
             </a>
@@ -61,19 +60,18 @@ export const Navbar = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setLang(lang === "es" ? "en" : "es")}
-            className="font-mono text-[11px] uppercase tracking-[0.18em] transition-colors text-bone/80 hover:text-oxblood"
+            className="font-mono text-[11px] uppercase tracking-[0.18em] transition-colors text-graphite/75 hover:text-oxblood-glow"
             aria-label="Toggle language"
           >
             {lang === "es" ? "EN" : "ES"}
           </button>
-          <Button asChild variant="oxblood" size="sm" className="hidden md:inline-flex has-beam">
+          <Button asChild variant="pill" size="pillSm" className="hidden md:inline-flex">
             <a ref={ctaRef} href={onHome ? "#contact" : "/#contact"}>
-              <BorderBeam />
               {t("nav.cta")}
             </a>
           </Button>
           <button
-            className="lg:hidden p-2 text-bone"
+            className="lg:hidden p-2 text-graphite"
             onClick={() => setOpen(!open)}
             aria-label="Menu"
           >
@@ -83,19 +81,19 @@ export const Navbar = () => {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-bone/10 bg-carbon">
+        <div className="lg:hidden border-t border-graphite/10 bg-[#FBF8F3]">
           <div className="container-editorial py-6 flex flex-col gap-4">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="font-mono text-[12px] uppercase tracking-[0.18em] text-bone/85 py-2 border-b border-bone/10"
+                className="text-[15px] font-medium text-graphite/85 py-2 border-b border-graphite/10"
               >
                 {l.label}
               </a>
             ))}
-            <Button asChild variant="oxblood" className="mt-2">
+            <Button asChild variant="pill" size="pillSm" className="mt-2">
               <a href={onHome ? "#contact" : "/#contact"} onClick={() => setOpen(false)}>
                 {t("nav.cta")}
               </a>
