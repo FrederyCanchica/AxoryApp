@@ -30,8 +30,8 @@ const dict: Record<Lang, Dict> = {
     "ps.s3.desc": "Dashboard con conversiones, fuentes de tráfico y ROI real — no vanity metrics.",
     "nav.cta": "Solicitar asesoría",
 
-    "hero.eyebrow": "Desarrollo Inteligente + automatización",
-    "hero.title": "Construimos sistemas digitales para negocios que quieren crecer .",
+    "hero.eyebrow": "Talavera de la Reina · Madrid · Toda España",
+    "hero.title": "Diseño web y automatización con IA para negocios que quieren crecer.",
     "hero.subtitle": "Desarrollo web, automatización y agentes IA para captar clientes y ahorrar tiempo. Construimos sistemas, no solo páginas.",
     "hero.cta1": "Ver soluciones",
     "hero.cta2": "Solicitar asesoría",
@@ -141,6 +141,9 @@ const dict: Record<Lang, Dict> = {
 
     "footer.tagline": "Sistemas web que trabajan por ti.",
     "footer.rights": "Todos los derechos reservados.",
+    "footer.services": "Servicios",
+    "seolinks.eyebrow": "Servicios y zonas",
+    "seolinks.title": "Dónde y cómo te ayudamos.",
   },
   en: {
     "nav.solutions": "Solutions",
@@ -279,6 +282,9 @@ const dict: Record<Lang, Dict> = {
 
     "footer.tagline": "Web systems that work for you.",
     "footer.rights": "All rights reserved.",
+    "footer.services": "Services",
+    "seolinks.eyebrow": "Services & areas",
+    "seolinks.title": "Where and how we can help.",
   },
 };
 

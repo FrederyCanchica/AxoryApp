@@ -1,5 +1,7 @@
 import { useI18n } from "@/lib/i18n";
+import { Link } from "react-router-dom";
 import { siteConfig } from "@/lib/site-config";
+import { seoPages } from "@/content/seo-pages";
 
 export const Footer = () => {
   const { t } = useI18n();
@@ -7,7 +9,7 @@ export const Footer = () => {
     <footer className="bg-graphite text-bone-dim border-t border-bone/10">
       <div className="container-editorial py-14">
         <div className="grid md:grid-cols-12 gap-10">
-          <div className="md:col-span-6">
+          <div className="md:col-span-4">
             <div className="font-display text-2xl text-bone mb-4">
               a<span className="text-oxblood">X</span>ory
             </div>
@@ -17,12 +19,21 @@ export const Footer = () => {
           </div>
 
           <div className="md:col-span-3">
+            <div className="label-eyebrow text-bone-dim/60 mb-4">{t("footer.services")}</div>
+            <ul className="space-y-2 text-sm">
+              {seoPages.map((p) => (
+                <li key={p.slug}><Link to={`/${p.slug}`} className="hover:text-oxblood transition-colors">{p.nav}</Link></li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
             <div className="label-eyebrow text-bone-dim/60 mb-4">Studio</div>
             <ul className="space-y-2 text-sm">
-              <li><a href="#solutions" className="hover:text-oxblood transition-colors">{t("nav.solutions")}</a></li>
-              <li><a href="#demos" className="hover:text-oxblood transition-colors">{t("nav.demos")}</a></li>
-              <li><a href="#pricing" className="hover:text-oxblood transition-colors">{t("nav.pricing")}</a></li>
-              <li><a href="#process" className="hover:text-oxblood transition-colors">{t("nav.process")}</a></li>
+              <li><a href="/#solutions" className="hover:text-oxblood transition-colors">{t("nav.solutions")}</a></li>
+              <li><a href="/#demos" className="hover:text-oxblood transition-colors">{t("nav.demos")}</a></li>
+              <li><a href="/#pricing" className="hover:text-oxblood transition-colors">{t("nav.pricing")}</a></li>
+              <li><a href="/#process" className="hover:text-oxblood transition-colors">{t("nav.process")}</a></li>
             </ul>
           </div>
 
