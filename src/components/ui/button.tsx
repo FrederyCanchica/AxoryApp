@@ -32,7 +32,7 @@ const buttonVariants = cva(
         pillOutline:
           "rounded-full border border-graphite/25 bg-white/70 text-graphite hover:border-graphite hover:bg-white font-sans font-semibold text-[15px]",
         pillLight:
-          "rounded-full border border-white/50 bg-transparent text-white hover:bg-white hover:text-jade-dark font-sans font-semibold text-[15px]",
+          "rounded-full border border-white/50 bg-transparent text-white hover:bg-white hover:text-graphite font-sans font-semibold text-[15px]",
       },
       size: {
         default: "h-11 px-6 py-2",

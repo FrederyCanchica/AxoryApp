@@ -79,7 +79,7 @@ export const Pricing = () => {
   ];
 
   return (
-    <section id="pricing" className="bg-background text-foreground py-24 md:py-36">
+    <section id="pricing" className="bg-cream text-foreground py-24 md:py-36">
       <div ref={ref} className="container-editorial reveal">
         <div className="grid lg:grid-cols-12 gap-10 items-end mb-16 md:mb-20">
           <div className="lg:col-span-8">

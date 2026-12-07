@@ -179,7 +179,7 @@ export const Demos = () => {
   );
 
   return (
-    <section id="demos" className="glow-section bg-jade-soft text-graphite py-24 md:py-36 relative">
+    <section id="demos" className="glow-section bg-white text-graphite py-24 md:py-36 relative">
       <div ref={ref} className="container-editorial reveal-up">
         <div className="mb-16 md:mb-20 text-center">
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-[1.05]">

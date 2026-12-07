@@ -29,7 +29,7 @@ export const ProblemSolution = () => {
   return (
     <section id="solutions" aria-label="Problem and Solution">
       {/* PROBLEMS */}
-      <div className="bg-cream text-graphite py-24 md:py-36">
+      <div className="bg-white text-graphite py-24 md:py-36">
         <div ref={refProblems} className="container-editorial reveal-up">
           <div className="text-center mb-16 md:mb-20">
             <p className="font-mono text-[11px] uppercase tracking-widest text-graphite/40 mb-6">
@@ -44,10 +44,10 @@ export const ProblemSolution = () => {
             {problems.map(({ Icon, k }) => (
               <div
                 key={k}
-                className="reveal-item rounded-sm rounded-2xl border border-graphite/10 bg-white p-8 md:p-10 transition-shadow hover:shadow-soft"
+                className="reveal-item rounded-2xl border border-bone-dim bg-cream/60 p-8 md:p-10 transition-shadow hover:shadow-soft"
               >
                 <Icon
-                  className="h-7 w-7 mb-6 text-[#ff6b3d]"
+                  className="h-7 w-7 mb-6 text-oxblood"
                   strokeWidth={1.5}
                 />
                 <h3 className="font-display text-2xl mb-3 leading-tight">
@@ -73,10 +73,10 @@ export const ProblemSolution = () => {
       </div>
 
       {/* SOLUTIONS */}
-      <div className="bg-white text-graphite py-24 md:py-36">
+      <div className="bg-cream text-graphite py-24 md:py-36">
         <div ref={refSolutions} className="container-editorial reveal-up">
           <div className="text-center mb-16 md:mb-20">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[#0a0a0a]/40 mb-6">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-graphite/40 mb-6">
               
             </p>
             <h2 className="font-display text-4xl md:text-6xl lg:text-7xl leading-[0.95] text-balance mx-auto max-w-5xl">
@@ -88,17 +88,17 @@ export const ProblemSolution = () => {
             {solutions.map(({ Icon, k }) => (
               <div
                 key={k}
-                className="reveal-item rounded-2xl border border-jade/15 bg-jade-soft/60 p-8 md:p-10 transition-colors hover:bg-jade-soft"
+                className="reveal-item rounded-2xl border border-bone-dim bg-white p-8 md:p-10 transition-shadow hover:shadow-soft"
               >
                 <Icon
                   className="h-7 w-7 mb-6"
-                  style={{ color: "#0F766E" }}
+                  style={{ color: "#FCA311" }}
                   strokeWidth={1.5}
                 />
                 <h3 className="font-display text-2xl mb-3 leading-tight">
                   {t(`${k}.title`)}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#0a0a0a]/65">
+                <p className="text-sm leading-relaxed text-graphite/70">
                   {t(`${k}.desc`)}
                 </p>
               </div>

@@ -55,7 +55,7 @@ export const DemoLayout = ({ index, kicker, title, intro, heroImg, children }: D
       {children}
 
       {/* CTA bottom */}
-      <section className="bg-jade-soft py-24">
+      <section className="bg-cream py-24">
         <div className="container-editorial text-center max-w-3xl mx-auto">
           <span className="label-eyebrow">Convencido</span>
           <h3 className="font-display text-4xl md:text-6xl mt-6 mb-8 leading-tight">

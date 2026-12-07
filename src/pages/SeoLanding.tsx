@@ -69,7 +69,7 @@ const SeoLanding = ({ slug }: { slug: string }) => {
         </div>
       </section>
 
-      <section className="py-20 md:py-24 bg-jade-soft">
+      <section className="py-20 md:py-24 bg-cream">
         <div className="container-editorial grid lg:grid-cols-2 gap-14">
           <div>
             <h2 className="font-display text-3xl md:text-4xl mb-8">{page.forWhoTitle}</h2>
@@ -116,7 +116,7 @@ const SeoLanding = ({ slug }: { slug: string }) => {
         </div>
       </section>
 
-      <section className="bg-jade-dark text-white py-20 md:py-24">
+      <section className="bg-graphite text-white py-20 md:py-24">
         <div className="container-editorial text-center max-w-3xl mx-auto">
           <h2 className="font-display text-4xl md:text-6xl mb-6 leading-tight">Primera consulta gratuita</h2>
           <p className="text-white/80 mb-10">30 minutos para ver qué necesita tu negocio y cuánto costaría. Sin compromiso.</p>

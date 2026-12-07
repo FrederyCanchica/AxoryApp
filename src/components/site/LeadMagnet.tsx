@@ -55,7 +55,7 @@ export const LeadMagnet = () => {
   };
 
   return (
-    <section className="relative bg-jade-dark text-white py-24 md:py-36 overflow-hidden">
+    <section className="relative bg-graphite text-white py-24 md:py-36 overflow-hidden">
       <img
         src={textureImg}
         alt=""
@@ -63,7 +63,7 @@ export const LeadMagnet = () => {
         className="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-screen"
         loading="lazy"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-jade-dark via-jade-dark/85 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/85 to-transparent" />
 
       <div ref={ref} className="container-editorial relative z-10 reveal">
         <div className="grid lg:grid-cols-12 gap-12">
