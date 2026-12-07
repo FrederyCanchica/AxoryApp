@@ -26,6 +26,13 @@ const buttonVariants = cva(
           "border border-oxblood bg-transparent text-oxblood hover:bg-oxblood hover:text-carbon uppercase tracking-[0.18em] text-[12px] font-mono font-medium",
         editorialBone:
           "border border-bone bg-transparent text-bone hover:bg-bone hover:text-carbon uppercase tracking-[0.18em] text-[12px] font-mono font-medium",
+        // Botones redondeados y en minúscula normal (hero claro / navbar)
+        pill:
+          "rounded-full bg-oxblood text-carbon hover:bg-oxblood-glow font-sans font-semibold text-[15px] shadow-[0_8px_24px_-10px_rgba(232,148,10,0.7)] hover:-translate-y-0.5",
+        pillOutline:
+          "rounded-full border border-graphite/25 bg-white/70 text-graphite hover:border-graphite hover:bg-white font-sans font-semibold text-[15px]",
+        pillLight:
+          "rounded-full border border-white/50 bg-transparent text-white hover:bg-white hover:text-graphite font-sans font-semibold text-[15px]",
       },
       size: {
         default: "h-11 px-6 py-2",
@@ -33,6 +40,8 @@ const buttonVariants = cva(
         lg: "h-14 rounded-sm px-8",
         xl: "h-16 rounded-sm px-10 text-[13px]",
         icon: "h-10 w-10",
+        pill: "h-14 px-8",
+        pillSm: "h-10 px-5 text-[14px]",
       },
     },
     defaultVariants: {

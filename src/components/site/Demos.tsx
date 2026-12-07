@@ -120,7 +120,7 @@ export const Demos = () => {
     <article key={d.slug} className="reveal-item">
       <Link
         to={`/demos/${d.slug}`}
-        className="demo-card group relative block aspect-[2/3] overflow-hidden rounded-[12px] border border-white/[0.08] hover:border-[rgba(252,163,17,0.25)] transition-colors duration-200"
+        className="demo-card group relative block aspect-[2/3] overflow-hidden rounded-[12px] border border-graphite/10 shadow-soft hover:border-[rgba(252,163,17,0.5)] transition-colors duration-200"
       >
         <img
           src={d.img}
@@ -179,7 +179,7 @@ export const Demos = () => {
   );
 
   return (
-    <section id="demos" className="glow-section noise-overlay bg-carbon text-bone py-24 md:py-36 relative">
+    <section id="demos" className="glow-section bg-white text-graphite py-24 md:py-36 relative">
       <div ref={ref} className="container-editorial reveal-up">
         <div className="mb-16 md:mb-20 text-center">
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-[1.05]">
@@ -219,10 +219,9 @@ export const Demos = () => {
             onClick={toggle}
             aria-expanded={expanded}
             aria-controls="showroom-expanded"
-            size="lg"
-            className="relative overflow-hidden group bg-transparent border border-bone/25 hover:border-[#FCA311] text-bone hover:text-[#FCA311] hover:bg-transparent font-mono uppercase tracking-[0.22em] text-[12px]"
+            variant="pillOutline"
+            size="pill"
           >
-            <BorderBeam />
             <span>
               {expanded
                 ? lang === "es" ? "Ver menos" : "Show less"
@@ -240,11 +239,10 @@ export const Demos = () => {
         <div className="mt-8 flex justify-center">
           <Button
             asChild
-            size="lg"
-            className="relative overflow-hidden bg-transparent border border-[#FCA311] text-[#FCA311] hover:bg-[#FCA311] hover:text-black transition-colors duration-200 font-mono uppercase tracking-[0.22em] text-[12px]"
+            variant="pill"
+            size="pill"
           >
             <a href="#contact">
-              <BorderBeam />
               {lang === "es" ? "Quiero una para mi negocio" : "I want one for my business"}
             </a>
           </Button>

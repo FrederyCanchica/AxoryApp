@@ -14,10 +14,10 @@ const ITEMS = [
 export const Marquee = () => {
   const items = [...ITEMS, ...ITEMS];
   return (
-    <div className="bg-carbon text-bone py-5 border-y border-bone/10 overflow-hidden">
+    <div className="bg-graphite text-white py-5 overflow-hidden">
       <div className="flex marquee-track whitespace-nowrap">
         {items.map((it, i) => (
-          <div key={i} className="flex items-center gap-8 px-8 font-mono text-[11px] uppercase tracking-[0.28em] text-bone/70">
+          <div key={i} className="flex items-center gap-8 px-8 font-mono text-[11px] uppercase tracking-[0.28em] text-white/85">
             <span>{it}</span>
             <span className="text-oxblood">/</span>
           </div>

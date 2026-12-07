@@ -27,6 +27,7 @@ export default {
         "graphite-soft": "hsl(var(--graphite-soft))",
         bone: "hsl(var(--bone))",
         "bone-dim": "hsl(var(--bone-dim))",
+        cream: "hsl(var(--cream))",
         oxblood: {
           DEFAULT: "hsl(var(--oxblood))",
           glow: "hsl(var(--oxblood-glow))",

@@ -27,27 +27,27 @@ const SeoLanding = ({ slug }: { slug: string }) => {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <section className="pt-28 md:pt-36 pb-16 bg-carbon text-bone grain relative">
+      <section className="pt-28 md:pt-36 pb-16 bg-cream text-graphite relative">
         <div className="container-editorial">
-          <nav aria-label="Migas de pan" className="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/60 mb-10">
+          <nav aria-label="Migas de pan" className="font-mono text-[11px] uppercase tracking-[0.22em] text-graphite/60 mb-10">
             <Link to="/" className="hover:text-oxblood-glow transition-colors">Inicio</Link>
             <span className="mx-2">/</span>
             <span>{page.nav}</span>
           </nav>
           <div className="flex items-center gap-3 mb-6">
             <span className="block w-10 h-px bg-oxblood-glow" />
-            <span className="label-eyebrow text-bone/60">{page.eyebrow}</span>
+            <span className="label-eyebrow text-graphite/60">{page.eyebrow}</span>
           </div>
           <h1 className="font-display text-4xl md:text-6xl lg:text-7xl leading-[1] text-balance max-w-5xl">{page.h1}</h1>
           <div className="mt-10 grid lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-8 space-y-5 text-bone/75 text-lg leading-relaxed">
+            <div className="lg:col-span-8 space-y-5 text-graphite/75 text-lg leading-relaxed">
               {page.intro.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
             </div>
             <div className="lg:col-span-4 flex flex-col gap-3 lg:items-end">
-              <Button asChild variant="oxblood" size="xl">
+              <Button asChild variant="pill" size="pill">
                 <a href={wa} target="_blank" rel="noopener">Escribir por WhatsApp <ArrowUpRight /></a>
               </Button>
-              <Button asChild variant="editorial" size="xl">
+              <Button asChild variant="pillOutline" size="pill">
                 <a href={siteConfig.calendarUrl} target="_blank" rel="noopener">Agendar llamada gratis</a>
               </Button>
             </div>
@@ -69,7 +69,7 @@ const SeoLanding = ({ slug }: { slug: string }) => {
         </div>
       </section>
 
-      <section className="py-20 md:py-24 bg-bone-dim">
+      <section className="py-20 md:py-24 bg-cream">
         <div className="container-editorial grid lg:grid-cols-2 gap-14">
           <div>
             <h2 className="font-display text-3xl md:text-4xl mb-8">{page.forWhoTitle}</h2>
@@ -116,20 +116,20 @@ const SeoLanding = ({ slug }: { slug: string }) => {
         </div>
       </section>
 
-      <section className="bg-carbon text-bone py-20 md:py-24">
+      <section className="bg-graphite text-white py-20 md:py-24">
         <div className="container-editorial text-center max-w-3xl mx-auto">
           <h2 className="font-display text-4xl md:text-6xl mb-6 leading-tight">Primera consulta gratuita</h2>
-          <p className="text-bone/70 mb-10">30 minutos para ver qué necesita tu negocio y cuánto costaría. Sin compromiso.</p>
+          <p className="text-white/80 mb-10">30 minutos para ver qué necesita tu negocio y cuánto costaría. Sin compromiso.</p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Button asChild variant="oxblood" size="xl">
+            <Button asChild variant="pill" size="pill">
               <a href={wa} target="_blank" rel="noopener">Escribir por WhatsApp <ArrowUpRight /></a>
             </Button>
-            <Button asChild variant="editorial" size="xl">
+            <Button asChild variant="pillLight" size="pill">
               <Link to="/#contact">Enviar un mensaje</Link>
             </Button>
           </div>
-          <div className="mt-14 pt-10 border-t border-bone/10">
-            <span className="label-eyebrow text-bone/60">También te puede interesar</span>
+          <div className="mt-14 pt-10 border-t border-white/15">
+            <span className="label-eyebrow text-white/70">También te puede interesar</span>
             <ul className="mt-5 flex flex-wrap justify-center gap-x-8 gap-y-3">
               {page.related.map((s) => {
                 const r = seoPageBySlug(s);

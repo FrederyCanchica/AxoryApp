@@ -27,7 +27,7 @@ export const About = () => {
   const titleParts = t("about.title").split("||");
 
   return (
-    <section id="about" className="bg-background text-foreground py-24 md:py-36">
+    <section id="about" className="bg-white text-foreground py-24 md:py-36">
       <div ref={ref} className="container-editorial reveal-up">
         {/* Header */}
         <div className="text-center mb-16 md:mb-20">

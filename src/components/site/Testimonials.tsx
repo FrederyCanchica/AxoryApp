@@ -42,7 +42,7 @@ export const Testimonials = () => {
       ];
 
   return (
-    <section className="bg-background text-foreground py-24 md:py-36 relative">
+    <section className="bg-white text-foreground py-24 md:py-36 relative">
       <div ref={ref} className="container-editorial reveal">
         <div className="mb-16 md:mb-20">
           

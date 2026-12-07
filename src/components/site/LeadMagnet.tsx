@@ -55,7 +55,7 @@ export const LeadMagnet = () => {
   };
 
   return (
-    <section className="relative bg-carbon text-bone py-24 md:py-36 overflow-hidden">
+    <section className="relative bg-graphite text-white py-24 md:py-36 overflow-hidden">
       <img
         src={textureImg}
         alt=""
@@ -63,7 +63,7 @@ export const LeadMagnet = () => {
         className="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-screen"
         loading="lazy"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-carbon via-carbon/85 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/85 to-transparent" />
 
       <div ref={ref} className="container-editorial relative z-10 reveal">
         <div className="grid lg:grid-cols-12 gap-12">
@@ -71,21 +71,21 @@ export const LeadMagnet = () => {
             <h2 className="font-display text-4xl md:text-6xl lg:text-7xl leading-[0.95] mb-8 text-balance">
               {t("lead.title")}
             </h2>
-            <p className="text-bone/70 text-lg leading-relaxed max-w-md">
+            <p className="text-white/80 text-lg leading-relaxed max-w-md">
               {t("lead.body")}
             </p>
           </div>
 
           <form
             onSubmit={onSubmit}
-            className="lg:col-span-6 bg-bone text-carbon p-8 md:p-10 flex flex-col gap-5"
+            className="lg:col-span-6 bg-white text-graphite rounded-2xl shadow-elevated p-8 md:p-10 flex flex-col gap-5"
           >
             <Field name="name" label={t("lead.name")} />
             <Field name="email" label={t("lead.email")} type="email" />
             <Field name="business" label={t("lead.business")} />
             <Field name="message" label={t("lead.message")} textarea />
 
-            <Button type="submit" variant="oxblood" size="lg" disabled={loading || done}>
+            <Button type="submit" variant="pill" size="pill" disabled={loading || done}>
               {done ? t("lead.sent") : loading ? "..." : t("lead.submit")}
               {!done && !loading && <ArrowUpRight className="ml-1" />}
             </Button>

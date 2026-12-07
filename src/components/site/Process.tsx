@@ -7,7 +7,7 @@ export const Process = () => {
   const steps = ["s1", "s2", "s3", "s4"];
 
   return (
-    <section id="process" className="glow-section noise-overlay bg-carbon text-bone py-24 md:py-36 relative">
+    <section id="process" className="glow-section bg-cream text-graphite py-24 md:py-36 relative">
       <div ref={ref} className="container-editorial reveal">
         <div className="mb-16 md:mb-20">
           
@@ -16,14 +16,14 @@ export const Process = () => {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 border-t border-bone/15">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 border-t border-graphite/15">
           {steps.map((s, i) => (
-            <div key={s} className={`reveal-item relative p-8 md:p-10 border-b border-bone/15 ${i < 3 ? "lg:border-r border-bone/15" : ""} ${i % 2 === 0 ? "md:border-r border-bone/15 lg:border-r" : ""}`}>
+            <div key={s} className={`reveal-item relative p-8 md:p-10 border-b border-graphite/15 ${i < 3 ? "lg:border-r border-graphite/15" : ""} ${i % 2 === 0 ? "md:border-r border-graphite/15 lg:border-r" : ""}`}>
               <div className="font-display text-7xl md:text-8xl text-oxblood mb-8 leading-none">
                 0{i + 1}
               </div>
               <h3 className="font-display text-2xl mb-3">{t(`process.${s}.t`)}</h3>
-              <p className="text-sm text-bone/65 leading-relaxed">
+              <p className="text-sm text-graphite/70 leading-relaxed">
                 {t(`process.${s}.b`)}
               </p>
             </div>
