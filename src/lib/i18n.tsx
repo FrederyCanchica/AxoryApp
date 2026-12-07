@@ -31,8 +31,8 @@ const dict: Record<Lang, Dict> = {
     "nav.cta": "Solicitar asesoría",
 
     "hero.eyebrow": "Talavera de la Reina · Madrid · Toda España",
-    "hero.title": "Diseño web y automatización con IA para negocios que quieren crecer.",
-    "hero.subtitle": "Desarrollo web, automatización y agentes IA para captar clientes y ahorrar tiempo. Construimos sistemas, no solo páginas.",
+    "hero.title": "Páginas web, redes sociales e IA para negocios que quieren crecer.",
+    "hero.subtitle": "Diseño web, gestión de redes sociales, automatización y agentes IA para captar clientes y ahorrar tiempo. Construimos sistemas, no solo páginas.",
     "hero.cta1": "Ver soluciones",
     "hero.cta2": "Solicitar asesoría",
     "hero.metric1.value": "+38%",
