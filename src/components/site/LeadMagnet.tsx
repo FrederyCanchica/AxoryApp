@@ -33,11 +33,12 @@ export const LeadMagnet = () => {
     setLoading(true);
     try {
       if (siteConfig.leadsWebhookUrl) {
-        await fetch(siteConfig.leadsWebhookUrl, {
+        const res = await fetch(siteConfig.leadsWebhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ...parsed.data, source: "audit_form", ts: new Date().toISOString() }),
         });
+        if (!res.ok) throw new Error(`Webhook ${res.status}`);
       } else {
         // Fallback to mailto if webhook not configured
         const body = `Nombre: ${parsed.data.name}%0AEmail: ${parsed.data.email}%0ANegocio: ${parsed.data.business}%0AMensaje: ${parsed.data.message}`;
