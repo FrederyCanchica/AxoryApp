@@ -37,7 +37,7 @@ export const Hero = () => {
   })();
 
   return (
-    <section className="hero-glow-section hero-light relative min-h-screen text-graphite overflow-hidden pt-24 md:pt-28 pb-16" style={{ minHeight: "94vh" }}>
+    <section className="hero-glow-section hero-light relative md:min-h-[94vh] text-graphite overflow-hidden pt-24 md:pt-28 pb-16">
 
       {/* Glow layer */}
       <div ref={glowLayerRef} aria-hidden className="hero-cursor-layer" />
@@ -57,7 +57,7 @@ export const Hero = () => {
       
 
       {/* CONTENIDO CENTRAL */}
-      <div className="container-editorial relative z-10 flex flex-col items-center text-center w-full justify-center pt-48 pb-20">
+      <div className="container-editorial relative z-10 flex flex-col items-center text-center w-full justify-center pt-10 pb-8 md:pt-48 md:pb-20">
 
         <h1
           className="hero-title font-display text-balance text-graphite"

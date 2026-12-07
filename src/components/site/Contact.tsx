@@ -51,7 +51,7 @@ export const Contact = () => {
     <section
       id="contact"
       className="noise-overlay text-bone py-24 md:py-36 relative overflow-hidden"
-      style={{ background: "#033E72", isolation: "isolate" }}
+      style={{ background: "#0B4F4A", isolation: "isolate" }}
     >
       {/* Patrón tipográfico de fondo */}
       <div
@@ -104,8 +104,8 @@ export const Contact = () => {
         className="absolute inset-0 z-[1] pointer-events-none"
         style={{
           background: `
-            radial-gradient(ellipse at center, rgba(3,62,114,0.3) 0%, rgba(3,62,114,0.7) 100%),
-            linear-gradient(180deg, rgba(3,62,114,0.6) 0%, rgba(3,62,114,0) 30%, rgba(3,62,114,0) 70%, rgba(3,62,114,0.6) 100%)
+            radial-gradient(ellipse at center, rgba(11,79,74,0.3) 0%, rgba(11,79,74,0.7) 100%),
+            linear-gradient(180deg, rgba(11,79,74,0.6) 0%, rgba(11,79,74,0) 30%, rgba(11,79,74,0) 70%, rgba(11,79,74,0.6) 100%)
           `,
         }}
       />

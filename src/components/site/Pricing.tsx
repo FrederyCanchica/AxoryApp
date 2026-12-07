@@ -96,8 +96,8 @@ export const Pricing = () => {
               className={cn(
                 "reveal-item relative flex flex-col",
                 p.featured
-                  ? "glow-card bg-carbon text-bone mt-8 lg:mt-0 lg:-my-6 z-10 p-8 md:p-10 lg:py-14 shadow-[0_0_0_1px_#FCA311,0_24px_60px_rgba(252,163,17,0.15)]"
-                  : "bg-background text-foreground border border-foreground/15 opacity-[0.92] p-8 md:p-10",
+                  ? "glow-card rounded-2xl bg-graphite text-bone mt-8 lg:mt-0 lg:-my-6 z-10 p-8 md:p-10 lg:py-14 shadow-[0_0_0_1px_#FCA311,0_24px_60px_rgba(252,163,17,0.15)]"
+                  : "rounded-2xl bg-white text-foreground border border-foreground/10 p-8 md:p-10",
               )}
             >
               {p.featured && (
@@ -152,8 +152,8 @@ export const Pricing = () => {
 
               <Button
                 asChild
-                variant={p.featured ? "oxblood" : "editorial"}
-                size="lg"
+                variant={p.featured ? "pill" : "pillOutline"}
+                size="pill"
                 className="w-full"
               >
                 <a href="#contact">{t("pricing.cta")}</a>

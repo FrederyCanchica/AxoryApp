@@ -34,7 +34,7 @@ export const Navbar = () => {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-[#FBF8F3]/90 backdrop-blur-md",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-cream/90 backdrop-blur-md",
         scrolled ? "border-b border-graphite/10" : "border-b border-transparent",
       )}
     >
@@ -81,7 +81,7 @@ export const Navbar = () => {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-graphite/10 bg-[#FBF8F3]">
+        <div className="lg:hidden border-t border-graphite/10 bg-cream">
           <div className="container-editorial py-6 flex flex-col gap-4">
             {links.map((l) => (
               <a

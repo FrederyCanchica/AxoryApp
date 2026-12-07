@@ -15,7 +15,7 @@ export const Cases = () => {
   ];
 
   return (
-    <section className="bg-bone-dim text-foreground py-24 md:py-36">
+    <section className="bg-cream text-foreground py-24 md:py-36">
       <div ref={ref} className="container-editorial reveal">
         <div className="grid lg:grid-cols-12 gap-10 items-end mb-16 md:mb-20">
           <div className="lg:col-span-8">
