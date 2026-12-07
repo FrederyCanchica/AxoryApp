@@ -41,9 +41,9 @@ const Index = () => {
       "@type": "ProfessionalService",
       name: "aXory",
       description: desc,
-      url: window.location.origin,
+      url: "https://axory.es/",
+      email: "hola@axory.es",
       areaServed: ["ES", "EU", "LATAM"],
-      sameAs: ["https://instagram.com/", "https://linkedin.com/"],
     });
     document.head.appendChild(script);
   }, []);

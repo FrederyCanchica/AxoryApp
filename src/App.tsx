@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -23,6 +24,17 @@ import ClinicDashboard from "./pages/demos/clinic/ClinicDashboard.tsx";
 
 const queryClient = new QueryClient();
 
+// Canonical absoluto por ruta (index.html trae el de la home para crawlers sin JS)
+const CanonicalSync = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", `https://axory.es${pathname === "/" ? "/" : pathname.replace(/\/$/, "")}`);
+  }, [pathname]);
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <I18nProvider>
@@ -30,6 +42,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <CanonicalSync />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/demos/tattoo" element={<TattooDemo />} />
