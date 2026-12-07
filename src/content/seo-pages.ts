@@ -38,11 +38,11 @@ export const seoPages: SeoPage[] = [
   {
     slug: "diseno-web-talavera-de-la-reina",
     nav: "Diseño web en Talavera de la Reina",
-    title: "Diseño web en Talavera de la Reina | aXory",
+    title: "Diseño de páginas web en Talavera de la Reina | aXory",
     description:
-      "Diseño de páginas web para negocios de Talavera de la Reina y comarca: web rápida, reservas online, WhatsApp y Google. Reunión presencial. Desde 690 €.",
+      "Páginas web, redes sociales y marketing digital para negocios de Talavera de la Reina y Toledo: web rápida, WhatsApp, reservas y Google. Desde 690 €.",
     eyebrow: "Talavera de la Reina · Toledo",
-    h1: "Diseño web en Talavera de la Reina para negocios que quieren más clientes",
+    h1: "Diseño de páginas web y marketing digital en Talavera de la Reina",
     intro: [
       "En aXory diseñamos páginas web para negocios de Talavera de la Reina que necesitan algo más que una tarjeta de visita en internet: una web rápida, que aparezca en Google cuando alguien busca tu servicio en Talavera y que convierta esas visitas en llamadas, mensajes de WhatsApp y reservas.",
       "Somos de aquí, así que podemos vernos en persona en tu local, conocer cómo trabajas y salir con un plan claro. Nada de plantillas genéricas ni de jerga técnica: te explicamos qué vamos a hacer, cuánto cuesta y cuándo estará lista.",
@@ -54,12 +54,13 @@ export const seoPages: SeoPage[] = [
       { t: "WhatsApp, llamadas y formulario", d: "Botones de contacto directo en cada página y formulario que llega a tu correo, para que ningún cliente se pierda." },
       { t: "Reservas online (opcional)", d: "Si trabajas con cita, tus clientes reservan solos a cualquier hora y tú recibes el aviso al instante." },
       { t: "Textos legales y cookies", d: "Aviso legal, política de privacidad y banner de cookies conforme a la LSSI y al RGPD." },
+      { t: "Redes sociales (opcional)", d: "Si además quieres que alguien lleve tu Instagram, Facebook o TikTok, lo hacemos nosotros: grabamos en tu local, publicamos y respondemos. Todo conectado con la web." },
     ],
     forWhoTitle: "Para negocios de Talavera como",
     forWho: SECTORES,
     localTitle: "Trabajamos en Talavera y alrededores",
     local: [
-      "Atendemos a negocios de Talavera de la Reina y de la comarca: Calera y Chozas, Oropesa, Puente del Arzobispo, Velada, Navalmoral de la Mata y el resto de la zona. La primera reunión puede ser en tu local o por videollamada, como prefieras.",
+      "Atendemos a negocios de Talavera de la Reina, de la provincia de Toledo y de la comarca: Calera y Chozas, Oropesa, Puente del Arzobispo, Velada, Navalmoral de la Mata y el resto de la zona. La primera reunión puede ser en tu local o por videollamada, como prefieras.",
       "Si quieres empezar por lo básico, también te ayudamos a montar o mejorar tu ficha de Google Business Profile, que es lo primero que ven tus vecinos cuando te buscan en Google Maps.",
     ],
     priceFrom: "690 €",
@@ -76,7 +77,7 @@ export const seoPages: SeoPage[] = [
       { type: "City", name: "Talavera de la Reina" },
       { type: "AdministrativeArea", name: "Provincia de Toledo" },
     ],
-    related: ["diseno-web-madrid", "web-con-reservas-online", "chatbot-ia-whatsapp"],
+    related: ["gestion-redes-sociales", "cuanto-cuesta-una-pagina-web", "web-con-reservas-online"],
   },
   {
     slug: "diseno-web-madrid",
@@ -119,6 +120,91 @@ export const seoPages: SeoPage[] = [
       { type: "AdministrativeArea", name: "Comunidad de Madrid" },
     ],
     related: ["diseno-web-talavera-de-la-reina", "automatizacion-negocios", "chatbot-ia-whatsapp"],
+  },
+  {
+    slug: "gestion-redes-sociales",
+    nav: "Gestión de redes sociales",
+    title: "Gestión de redes sociales para empresas en Talavera | aXory",
+    description:
+      "Llevamos las redes sociales de tu negocio en Talavera de la Reina y Toledo: grabación en tu local, reels, historias, publicaciones y respuestas. Sin permanencia.",
+    eyebrow: "Redes sociales · Talavera de la Reina",
+    h1: "Gestión de redes sociales para negocios de Talavera de la Reina",
+    intro: [
+      "Sabes que tienes que estar en Instagram, Facebook o TikTok, pero entre atender el negocio y todo lo demás no te da la vida. Publicar de vez en cuando no sirve: las redes funcionan cuando hay constancia, buen contenido y alguien que responde.",
+      "En aXory nos encargamos de todo: vamos a tu local a grabar, editamos los vídeos, publicamos con un calendario fijo y te pasamos cada mes qué ha funcionado. Tú solo te preocupas de atender a los clientes que llegan.",
+    ],
+    includesTitle: "Qué incluye",
+    includes: [
+      { t: "Grabación en tu local", d: "Una sesión al mes en tu negocio para sacar el material de las semanas siguientes. Nada de fotos de banco de imágenes." },
+      { t: "Reels e historias cada semana", d: "Vídeos cortos editados con tu estilo, pensados para que te descubran personas de tu zona." },
+      { t: "Calendario y textos", d: "Planificamos qué se publica cada semana, con textos, hashtags locales y llamadas a la acción." },
+      { t: "Respuesta a mensajes y comentarios", d: "Atendemos los mensajes y comentarios en horario laboral o te los pasamos al momento, como prefieras." },
+      { t: "Informe mensual", d: "Alcance, seguidores, mensajes y qué publicaciones han traído clientes, explicado sin jerga." },
+      { t: "Conectado con tu web y tu WhatsApp", d: "Cada publicación lleva a un sitio donde el cliente puede escribirte o reservar." },
+    ],
+    forWhoTitle: "Para negocios como",
+    forWho: SECTORES,
+    localTitle: "Cerca de ti",
+    local: [
+      "Trabajamos con comercios y negocios de Talavera de la Reina y de la provincia de Toledo. Al estar aquí podemos grabar en tu local tantas veces como haga falta y conocer de primera mano a tu clientela.",
+      "Si tu negocio está en Madrid, también podemos llevar tus redes con sesiones de grabación programadas.",
+    ],
+    priceFrom: "350 €/mes",
+    priceNote: "Más IVA. Sin permanencia: si no te convence, lo dejas cuando quieras. Primera consulta gratuita.",
+    faqs: [
+      { q: "¿Cuánto cuesta un community manager para mi negocio?", a: "Nuestros planes empiezan en 350 € al mes más IVA, con grabación en tu local, reels e historias cada semana y respuesta a mensajes. El precio final depende de cuántas redes y cuánto contenido necesites." },
+      { q: "¿En qué redes publicáis?", a: "Instagram y Facebook en todos los planes. TikTok y Google Business Profile si encajan con tu negocio." },
+      { q: "¿Tengo que salir yo en los vídeos?", a: "No es obligatorio. Podemos grabar el producto, el local y el equipo. Eso sí, los vídeos en los que aparece la persona que está detrás del negocio suelen funcionar mejor." },
+      { q: "¿Cuándo se notan los resultados?", a: "Las primeras semanas sirven para encontrar el tono y el tipo de vídeo que funciona. Lo normal es ver más alcance y mensajes a partir del segundo o tercer mes de publicar con constancia." },
+      { q: "¿Hay permanencia?", a: "No. Se paga mes a mes y puedes cancelar cuando quieras." },
+    ],
+    serviceType: "Gestión de redes sociales",
+    areaServed: [
+      { type: "City", name: "Talavera de la Reina" },
+      { type: "AdministrativeArea", name: "Provincia de Toledo" },
+      { type: "City", name: "Madrid" },
+    ],
+    related: ["diseno-web-talavera-de-la-reina", "cuanto-cuesta-una-pagina-web", "chatbot-ia-whatsapp"],
+  },
+  {
+    slug: "cuanto-cuesta-una-pagina-web",
+    nav: "¿Cuánto cuesta una página web?",
+    title: "¿Cuánto cuesta una página web en España en 2026? | aXory",
+    description:
+      "Precios reales de una página web para un negocio en España: web básica, web con reservas y web con IA. Qué incluye cada una y qué costes hay después.",
+    eyebrow: "Precios · España",
+    h1: "¿Cuánto cuesta una página web para un negocio en España?",
+    intro: [
+      "Es la primera pregunta que nos hacen y la respuesta honesta es «depende», pero no de cosas misteriosas. Depende de cuántas páginas necesitas, de si quieres reservas o pagos online y de si quieres automatizar la atención al cliente.",
+      "Aquí tienes nuestros precios reales, qué incluye cada opción y qué gastos tendrás después, para que puedas comparar con cualquier otro presupuesto.",
+    ],
+    includesTitle: "Precios orientativos",
+    includes: [
+      { t: "Web para captar clientes: desde 690 €", d: "Una web profesional de una o pocas páginas, adaptada al móvil, con WhatsApp, formulario, SEO local y textos legales. Ideal para bares, comercios, talleres y autónomos." },
+      { t: "Web con reservas online: desde 1.490 €", d: "Todo lo anterior más calendario de citas, confirmaciones y recordatorios automáticos. Para peluquerías, clínicas, estética o restaurantes." },
+      { t: "Web con asistente de IA: desde 2.890 €", d: "Añade un chatbot con inteligencia artificial que responde a tus clientes 24/7 en la web o en WhatsApp, capta contactos y agenda citas." },
+      { t: "Gastos después de publicarla", d: "Dominio (unos 10–15 € al año) y alojamiento. Te explicamos cada coste antes de empezar; no hay cuotas escondidas." },
+      { t: "Qué encarece una web", d: "Tienda online con muchos productos, varios idiomas, integraciones con programas de gestión o diseños muy a medida." },
+    ],
+    forWhoTitle: "Antes de pedir presupuesto, ten claro",
+    forWho: [
+      "Qué quieres que haga el cliente al entrar: llamar, escribir, reservar o comprar",
+      "Si tienes fotos de tu negocio o hay que hacerlas",
+      "Qué servicios y precios quieres mostrar",
+      "Si necesitas reservas o pagos online",
+      "Quién se encargará de actualizarla",
+    ],
+    priceFrom: "690 €",
+    priceNote: "Pago único, sin permanencia. Presupuesto cerrado antes de empezar y primera consulta gratuita.",
+    faqs: [
+      { q: "¿Por qué hay webs de 200 € y otras de 5.000 €?", a: "Las más baratas suelen ser plantillas que montas tú o que no incluyen textos, SEO ni soporte. Las más caras incluyen desarrollos a medida o tiendas grandes. Para la mayoría de negocios locales, entre 700 y 1.500 € es un rango razonable." },
+      { q: "¿Tengo que pagar una cuota mensual?", a: "Por la web, no: es un pago único. Solo pagas el dominio y el alojamiento, y los servicios externos que decidas añadir." },
+      { q: "¿Cuánto se tarda en hacer una página web?", a: "Una web sencilla, entre dos y tres semanas desde que tenemos tus textos y fotos. Con reservas o IA, entre tres y cinco semanas." },
+      { q: "¿Es mejor una web o solo redes sociales?", a: "Lo ideal es tener las dos: las redes te dan visibilidad y la web es donde el cliente confía, te encuentra en Google y te contacta. Una web propia no depende del algoritmo de ninguna red." },
+    ],
+    serviceType: "Diseño web",
+    areaServed: [{ type: "Country", name: "España" }],
+    related: ["diseno-web-talavera-de-la-reina", "diseno-web-madrid", "web-con-reservas-online"],
   },
   {
     slug: "chatbot-ia-whatsapp",
@@ -245,9 +331,9 @@ export const seoPages: SeoPage[] = [
 export const seoPageBySlug = (slug: string) => seoPages.find((p) => p.slug === slug);
 
 export const HOME_SEO = {
-  title: "Diseño web y automatización con IA para negocios | aXory",
+  title: "Diseño web, redes sociales e IA para negocios | aXory",
   description:
-    "Diseño web, reservas online, chatbots con IA y automatización para pymes y autónomos en Talavera de la Reina, Madrid y toda España. Primera consulta gratis.",
+    "Páginas web, gestión de redes sociales, chatbots con IA y automatización para negocios en Talavera de la Reina, Madrid y toda España. Primera consulta gratis.",
 };
 
 export const organizationLd = {
@@ -264,7 +350,7 @@ export const organizationLd = {
     { "@type": "City", name: "Madrid" },
     { "@type": "Country", name: "España" },
   ],
-  knowsAbout: ["Diseño web", "SEO local", "Reservas online", "Chatbots con IA", "Automatización de procesos"],
+  knowsAbout: ["Diseño web", "Gestión de redes sociales", "Marketing digital", "SEO local", "Reservas online", "Chatbots con IA", "Automatización de procesos"],
 };
 
 export const landingLd = (p: SeoPage) => [
