@@ -60,7 +60,7 @@ export const Pricing = () => {
       features:
         lang === "es"
           ? [
-              "Todo lo de Smart Booffking",
+              "Todo lo de Smart Booking",
               "Agente IA conversacional",
               "Chatbot WhatsApp + web",
               "Flujos n8n personalizados",
