@@ -37,10 +37,13 @@ const LinkCard = ({
     <>
       <Icon className="h-7 w-7 mb-6 text-oxblood" strokeWidth={1.5} />
       <h3 className="font-display text-2xl mb-3 leading-tight">{t(`${k}.title`)}</h3>
-      <p className="text-sm leading-relaxed text-graphite/70">{t(`${k}.desc`)}</p>
-      <span className="mt-auto pt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-graphite group-hover:text-oxblood-glow transition-colors">
-        {t(`${k}.cta`)}
-        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+      <p className="text-[15px] leading-relaxed text-graphite/70">{t(`${k}.desc`)}</p>
+      {/* Botón visible: deja claro que la tarjeta lleva a otra página */}
+      <span className="mt-auto pt-6">
+        <span className="inline-flex items-center gap-2 rounded-full bg-oxblood px-5 py-2.5 text-sm font-semibold text-carbon shadow-[0_8px_20px_-10px_rgba(232,148,10,0.8)] transition-colors group-hover:bg-oxblood-glow">
+          {t(`${k}.cta`)}
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </span>
       </span>
     </>
   );
