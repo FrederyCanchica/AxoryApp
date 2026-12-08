@@ -16,7 +16,7 @@ export const SeoLinks = () => {
             <li key={p.slug}>
               <Link
                 to={`/${p.slug}`}
-                className="group flex h-full items-start justify-between gap-4 border border-border p-6 hover:border-oxblood transition-colors"
+                className="group flex h-full items-start justify-between gap-4 rounded-2xl border border-bone-dim bg-cream/60 p-6 transition-all hover:-translate-y-1 hover:border-oxblood/60 hover:shadow-soft"
               >
                 <span>
                   <span className="label-eyebrow block mb-2">{p.eyebrow}</span>

@@ -1,7 +1,7 @@
 import { useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
-import { ArrowDownRight, Zap, Bot, CalendarDays } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { useMagneticEffect } from "@/hooks/use-magnetic";
 
 export const Hero = () => {
@@ -31,19 +31,20 @@ export const Hero = () => {
   const titleParts = t("hero.title").split(" ");
   const accentIdx = (() => {
     const i = titleParts.findIndex(
-      (w) => w.toLowerCase().replace(/[^a-záéíóúñ]/gi, "") === "QUIEREN"
+      (w) => w.toLowerCase().replace(/[^a-záéíóúñ]/gi, "") === "quieren"
     );
     return i >= 0 ? i : titleParts.length - 2;
   })();
 
   return (
     <section className="hero-glow-section hero-light relative md:min-h-[94vh] text-graphite overflow-hidden pt-24 md:pt-28 pb-16">
-
       {/* Glow layer */}
       <div ref={glowLayerRef} aria-hidden className="hero-cursor-layer" />
 
       {/* Orbe centrado detrás del texto */}
-      <div aria-hidden className="hero-orb hero-orb-1"
+      <div
+        aria-hidden
+        className="hero-orb hero-orb-1"
         style={{
           position: "absolute",
           left: "18%",
@@ -53,13 +54,9 @@ export const Hero = () => {
         }}
       />
 
-      {/* STAT CARDS — posición absoluta a los lados */}
-      
-
       {/* CONTENIDO CENTRAL */}
       <div className="container-editorial relative z-10 flex flex-col items-center text-center w-full justify-center pt-10 pb-8 md:pt-48 md:pb-20">
-
-          <h1
+        <h1
           className="hero-title font-display text-graphite"
           style={{
             fontSize: "clamp(48px, 6.5vw, 88px)",
@@ -69,7 +66,7 @@ export const Hero = () => {
         >
           {titleParts.map((w, i) => {
             if (w === "\n") return <br key={i} />;
-            
+
             return i === accentIdx ? (
               <span key={i} className="italic font-light hero-shimmer">
                 {w}{" "}
@@ -101,7 +98,6 @@ export const Hero = () => {
           </Button>
         </div>
       </div>
-
     </section>
   );
 };

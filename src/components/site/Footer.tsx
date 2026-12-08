@@ -10,7 +10,7 @@ export const Footer = () => {
       <div className="container-editorial py-14">
         <div className="grid md:grid-cols-12 gap-10">
           <div className="md:col-span-4">
-            <div className="font-display text-2xl text-bone mb-4">
+            <div className="font-logo text-2xl text-bone mb-4">
               a<span className="text-oxblood">X</span>ory
             </div>
             <p className="font-display text-2xl md:text-3xl max-w-md leading-tight text-bone">
