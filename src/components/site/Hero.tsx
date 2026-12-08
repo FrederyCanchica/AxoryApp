@@ -70,7 +70,7 @@ export const Hero = () => {
         >
           {titleParts.map((w, i) =>
             i === accentIdx ? (
-              <span key={i} className="italic font-light hero-shimmer">
+              <span key={i} className="hero-shimmer">
                 {w}{" "}
               </span>
             ) : (
