@@ -37,7 +37,7 @@ const dict: Record<Lang, Dict> = {
     "nav.cta": "Solicitar asesoría",
 
     "hero.eyebrow": "Talavera de la Reina · Madrid · Toda España",
-    "hero.title": "Páginas web, \n redes sociales e \n IA para negocios \n que quieren crecer.",
+    "hero.title": "Páginas web, \n redes sociales, \n IA para negocios \n que quieren crecer.",
     "hero.subtitle": "Diseño web, gestión de redes sociales, automatización y agentes IA para captar clientes y ahorrar tiempo. Construimos sistemas, no solo páginas.",
     "hero.cta1": "Ver soluciones",
     "hero.cta2": "Solicitar asesoría",
@@ -184,7 +184,7 @@ const dict: Record<Lang, Dict> = {
     "nav.cta": "Book a call",
 
     "hero.eyebrow": "Design studio + automation",
-    "hero.title": "Websites, \n social media, and \n AI for businesses looking to grow.",
+    "hero.title": "Websites, \n social media, \n AI for businesses \n looking to grow.",
     "hero.subtitle": "Design, automation and AI agents that capture clients and save you time. We build systems, not just pages.",
     "hero.cta1": "See solutions",
     "hero.cta2": "Book a call",
