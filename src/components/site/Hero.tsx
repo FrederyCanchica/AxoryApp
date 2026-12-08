@@ -31,7 +31,7 @@ export const Hero = () => {
   const titleParts = t("hero.title").split(" ");
   const accentIdx = (() => {
     const i = titleParts.findIndex(
-      (w) => w.toLowerCase().replace(/[^a-záéíóúñ]/gi, "") === "quieren"
+      (w) => w.toLowerCase().replace(/[^a-záéíóúñ]/gi, "") === "QUIEREN"
     );
     return i >= 0 ? i : titleParts.length - 2;
   })();
@@ -59,24 +59,25 @@ export const Hero = () => {
       {/* CONTENIDO CENTRAL */}
       <div className="container-editorial relative z-10 flex flex-col items-center text-center w-full justify-center pt-10 pb-8 md:pt-48 md:pb-20">
 
-        <h1
-          className="hero-title font-display text-balance text-graphite"
+          <h1
+          className="hero-title font-display text-graphite"
           style={{
             fontSize: "clamp(48px, 6.5vw, 88px)",
             lineHeight: 0.95,
             letterSpacing: "-0em",
-            
           }}
         >
-          {titleParts.map((w, i) =>
-            i === accentIdx ? (
+          {titleParts.map((w, i) => {
+            if (w === "\n") return <br key={i} />;
+            
+            return i === accentIdx ? (
               <span key={i} className="italic font-light hero-shimmer">
                 {w}{" "}
               </span>
             ) : (
               <span key={i}>{w} </span>
-            )
-          )}
+            );
+          })}
         </h1>
 
         <p
