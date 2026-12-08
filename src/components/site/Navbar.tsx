@@ -40,7 +40,7 @@ export const Navbar = () => {
     >
       <div className="container-editorial flex h-16 md:h-20 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group" aria-label="aXory">
-          <span className="font-display text-graphite text-xl md:text-2xl tracking-tight">
+          <span className="font-logo text-graphite text-xl md:text-2xl tracking-tight">
             a<span className="text-oxblood">X</span>ory
           </span>
         </Link>
