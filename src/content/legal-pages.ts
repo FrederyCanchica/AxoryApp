@@ -79,7 +79,7 @@ export const legalPages: LegalPage[] = [
         h: "Qué se guarda al navegar",
         list: [
           "axory_aviso_cookies (localStorage): recuerda que has cerrado el aviso de cookies.",
-          "Botpress, el chat de la web: al cargar la página prepara el chat y guarda datos técnicos vacíos, sin identificarte (claves que empiezan por bp-webchat).",
+          "Botpress, el chat de la web: se carga al entrar. Guarda dos datos técnicos sobre el estado del chat (claves que empiezan por bp-webchat) y crea una sesión anónima en sus servidores. Botpress y Google Fonts, que aporta la letra del chat, reciben tu dirección IP.",
           "mr_showroom_expanded (sessionStorage): recuerda si has desplegado todas las demos. Se borra al cerrar la pestaña.",
           "Cloudflare: puede usar cookies técnicas de seguridad, como __cf_bm o cf_clearance, para distinguir a las personas de los bots.",
         ],
