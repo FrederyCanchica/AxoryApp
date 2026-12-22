@@ -93,6 +93,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* La web solo tiene diseño claro: pide al navegador que no la oscurezca */
+    color-scheme: only light;
   }
 
   body {
