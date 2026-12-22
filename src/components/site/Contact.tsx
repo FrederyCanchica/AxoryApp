@@ -218,7 +218,7 @@ export const Contact = () => {
           <iframe
             src={siteConfig.calendarUrl}
             title="Calendario para reservar una llamada (Calendly)"
-            className="w-full h-[600px] md:h-[700px] border-0"
+            className="w-full h-[min(700px,78dvh)] border-0"
           />
           <p className="px-6 pb-4 text-xs text-graphite/70">
             Calendario de Calendly, que puede usar sus propias cookies.{" "}
