@@ -7,12 +7,11 @@ import { About } from "@/components/site/About";
 import { Demos } from "@/components/site/Demos";
 import { Pricing } from "@/components/site/Pricing";
 import { Process } from "@/components/site/Process";
-import { Testimonials } from "@/components/site/Testimonials";
 import { LeadMagnet } from "@/components/site/LeadMagnet";
 import { FAQ } from "@/components/site/FAQ";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
-import { WhatsAppFab } from "@/components/site/WhatsAppFab";
+import { FloatingContact } from "@/components/site/FloatingContact";
 import { useCursorGlow } from "@/hooks/use-cursor-glow";
 import { HOME_SEO, organizationLd } from "@/content/seo-pages";
 import { SeoLinks } from "@/components/site/SeoLinks";
@@ -51,13 +50,12 @@ const Index = () => {
       <Process />
       <About />
       <Pricing />
-      <Testimonials />
       <LeadMagnet />
       <FAQ />
       <Contact />
       <SeoLinks />
       <Footer />
-      <WhatsAppFab />
+      <FloatingContact />
     </main>
   );
 };

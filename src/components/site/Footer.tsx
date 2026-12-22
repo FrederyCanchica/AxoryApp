@@ -1,7 +1,8 @@
 import { useI18n } from "@/lib/i18n";
 import { Link } from "react-router-dom";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, whatsappLink } from "@/lib/site-config";
 import { seoPages } from "@/content/seo-pages";
+import { legalPages } from "@/content/legal-pages";
 
 export const Footer = () => {
   const { t } = useI18n();
@@ -28,7 +29,7 @@ export const Footer = () => {
           </div>
 
           <div className="md:col-span-2">
-            <div className="label-eyebrow text-bone-dim/60 mb-4">Studio</div>
+            <div className="label-eyebrow text-bone-dim/60 mb-4">Estudio</div>
             <ul className="space-y-2 text-sm">
               <li><a href="/#solutions" className="hover:text-oxblood transition-colors">{t("nav.solutions")}</a></li>
               <li><a href="/#demos" className="hover:text-oxblood transition-colors">{t("nav.demos")}</a></li>
@@ -38,14 +39,24 @@ export const Footer = () => {
           </div>
 
           <div className="md:col-span-3">
-            <div className="label-eyebrow text-bone-dim/60 mb-4">Contact</div>
+            <div className="label-eyebrow text-bone-dim/60 mb-4">Contacto</div>
             <ul className="space-y-2 text-sm">
               <li><a href={`mailto:${siteConfig.email}`} className="hover:text-oxblood transition-colors">{siteConfig.email}</a></li>
-              <li><a href={siteConfig.social.instagram} className="hover:text-oxblood transition-colors">Instagram</a></li>
-              <li><a href={siteConfig.social.linkedin} className="hover:text-oxblood transition-colors">LinkedIn</a></li>
+              <li><a href={whatsappLink()} target="_blank" rel="noreferrer" className="hover:text-oxblood transition-colors">WhatsApp</a></li>
+              {siteConfig.social.instagram && (
+                <li><a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" className="hover:text-oxblood transition-colors">Instagram</a></li>
+              )}
+              {siteConfig.social.linkedin && (
+                <li><a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-oxblood transition-colors">LinkedIn</a></li>
+              )}
             </ul>
           </div>
         </div>
+        <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-bone/10 pt-6 text-sm">
+          {legalPages.map((p) => (
+            <li key={p.slug}><Link to={`/${p.slug}`} className="hover:text-oxblood transition-colors">{p.nav}</Link></li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

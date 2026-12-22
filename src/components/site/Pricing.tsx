@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const Pricing = () => {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const ref = useReveal<HTMLDivElement>();
 
   const plans = [
@@ -13,68 +13,40 @@ export const Pricing = () => {
       key: "smart",
       price: "690 €",
       featured: false,
-      features:
-        lang === "es"
-          ? [
-              "Presencia digital premium 1 página",
-              "Branding digital esencial",
-              "Botón WhatsApp flotante",
-              "SEO técnico básico",
-              "Alojamiento web y configuración del dominio durante el primer año",
-            ]
-          : [
-              "Premium 1-page digital presence",
-              "Essential digital branding",
-              "Floating WhatsApp button",
-              "Basic technical SEO",
-              "Hosting & domain setup for the first year",
-            ],
+      features: [
+        "Web profesional de 1 página",
+        "Imagen de marca esencial",
+        "Botón WhatsApp flotante",
+        "SEO técnico básico",
+        "Textos legales: aviso legal, privacidad y cookies",
+        "Alojamiento web y configuración del dominio durante el primer año",
+      ],
     },
     {
       key: "book",
       price: "1.490 €",
       featured: true,
-      features:
-        lang === "es"
-          ? [
-              "Web multipágina + branding",
-              "Reservas online integradas",
-              "Sincronización Google Calendar",
-              "Recordatorios automáticos",
-              "Pasarela de pago opcional",
-              "Panel del negocio",
-            ]
-          : [
-              "Multi-page site + branding",
-              "Built-in online bookings",
-              "Google Calendar sync",
-              "Automated reminders",
-              "Optional payment gateway",
-              "Business dashboard",
-            ],
+      features: [
+        "Web de varias páginas + imagen de marca",
+        "Reservas online integradas",
+        "Sincronización Google Calendar",
+        "Recordatorios automáticos",
+        "Pasarela de pago opcional",
+        "Panel del negocio",
+      ],
     },
     {
       key: "ai",
       price: "2.890 €",
       featured: false,
-      features:
-        lang === "es"
-          ? [
-              "Todo lo de Smart Booking",
-              "Agente IA conversacional",
-              "Chatbot WhatsApp + web",
-              "Flujos n8n personalizados",
-              "Integración CRM",
-              "Soporte prioritario",
-            ]
-          : [
-              "Everything in Smart Booking",
-              "Conversational AI agent",
-              "WhatsApp + web chatbot",
-              "Custom n8n workflows",
-              "CRM integration",
-              "Priority support",
-            ],
+      features: [
+        "Todo lo de la web con reservas",
+        "Agente IA conversacional",
+        "Chatbot WhatsApp + web",
+        "Automatizaciones a medida",
+        "Integración CRM",
+        "Soporte prioritario",
+      ],
     },
   ];
 
@@ -101,19 +73,16 @@ export const Pricing = () => {
               )}
             >
               {p.featured && (
-                <div className="absolute -top-8 lg:-top-14 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                   <span className="bg-[#FCA311] text-black font-mono text-[11px] uppercase tracking-widest px-3 py-1">
                     {t("pricing.recommended")}
-                  </span>
-                  <span className="font-mono text-[9px] uppercase tracking-widest text-[rgba(252,163,17,0.7)]">
-                    {t("pricing.urgency")}
                   </span>
                 </div>
               )}
 
               <div className="flex items-baseline justify-between mb-2">
                 <span className={cn("label-eyebrow", p.featured && "text-bone/60")}>
-                  0{i + 1} / {t(`pricing.${p.key}.name`)}
+                  0{i + 1} / {t(`pricing.${p.key}.code`)}
                 </span>
               </div>
 
@@ -125,11 +94,11 @@ export const Pricing = () => {
               </p>
 
               <div className="mb-6 pb-6 border-b border-current/15">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] opacity-60">
+                <span className="font-mono text-xs uppercase tracking-[0.14em] opacity-75">
                   {t("pricing.from")}
                 </span>
                 <div className="font-display text-5xl md:text-6xl mt-2">{p.price}</div>
-                <p className="font-mono text-[10px] uppercase tracking-wider opacity-50 mt-2">
+                <p className="font-mono text-xs uppercase tracking-wider opacity-70 mt-2">
                   {t(`pricing.${p.key}.context`)}
                 </p>
               </div>
@@ -146,10 +115,6 @@ export const Pricing = () => {
                 ))}
               </ul>
 
-              <p className="font-mono text-[10px] text-center opacity-50 mb-6">
-                {t(`pricing.${p.key}.social`)}
-              </p>
-
               <Button
                 asChild
                 variant={p.featured ? "pill" : "pillOutline"}
@@ -162,7 +127,7 @@ export const Pricing = () => {
           ))}
         </div>
 
-        <p className="font-mono text-[11px] uppercase tracking-widest text-foreground/40 text-center mt-12">
+        <p className="font-mono text-xs uppercase tracking-widest text-foreground/65 text-center mt-12">
           {t("pricing.guarantee")}
         </p>
       </div>

@@ -1,18 +1,19 @@
 import { useState, FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { useReveal } from "@/hooks/use-reveal";
-import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 import { z } from "zod";
 import { toast } from "sonner";
 import { ArrowUpRight } from "lucide-react";
 import textureImg from "@/assets/texture-abstract.jpg";
 
 const schema = z.object({
-  name: z.string().trim().min(2).max(80),
-  email: z.string().trim().email().max(160),
-  business: z.string().trim().min(2).max(120),
-  message: z.string().trim().min(5).max(800),
+  name: z.string().trim().min(2, "Escribe tu nombre.").max(80, "El nombre es demasiado largo."),
+  email: z.string().trim().email("Revisa el email: no parece correcto.").max(160, "El email es demasiado largo."),
+  business: z.string().trim().min(2, "Escribe el nombre de tu negocio.").max(120, "El nombre del negocio es demasiado largo."),
+  message: z.string().trim().min(5, "Cuéntanos un poco más en el mensaje.").max(800, "El mensaje no puede superar los 800 caracteres."),
 });
 
 export const LeadMagnet = () => {
@@ -27,7 +28,12 @@ export const LeadMagnet = () => {
     const data = Object.fromEntries(new FormData(form).entries());
     const parsed = schema.safeParse(data);
     if (!parsed.success) {
-      toast.error(parsed.error.errors[0]?.message ?? "Invalid input");
+      toast.error(parsed.error.errors[0]?.message ?? t("lead.error"));
+      return;
+    }
+    // Campo trampa: solo lo rellenan los bots. Simulamos éxito y no enviamos nada.
+    if (data.hp_check) {
+      setDone(true);
       return;
     }
     setLoading(true);
@@ -78,12 +84,31 @@ export const LeadMagnet = () => {
 
           <form
             onSubmit={onSubmit}
+            data-hide-floating
             className="lg:col-span-6 bg-white text-graphite rounded-2xl shadow-elevated p-8 md:p-10 flex flex-col gap-5"
           >
             <Field name="name" label={t("lead.name")} />
             <Field name="email" label={t("lead.email")} type="email" />
             <Field name="business" label={t("lead.business")} />
             <Field name="message" label={t("lead.message")} textarea />
+
+            <input
+              type="text"
+              name="hp_check"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute left-[-9999px] h-px w-px"
+            />
+
+            <p className="text-xs leading-relaxed text-graphite/70">
+              aXory usará estos datos solo para responderte. Puedes pedir que los corrijamos o borremos cuando quieras.
+              Más información en la{" "}
+              <Link to="/politica-de-privacidad" className="underline hover:text-oxblood-glow">
+                política de privacidad
+              </Link>
+              .
+            </p>
 
             <Button type="submit" variant="pill" size="pill" disabled={loading || done}>
               {done ? t("lead.sent") : loading ? "..." : t("lead.submit")}
@@ -108,7 +133,7 @@ const Field = ({
   textarea?: boolean;
 }) => (
   <label className="flex flex-col gap-2">
-    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-carbon/60">
+    <span className="font-mono text-xs uppercase tracking-[0.14em] text-carbon/70">
       {label}
     </span>
     {textarea ? (

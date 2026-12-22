@@ -31,7 +31,7 @@ export const About = () => {
       <div ref={ref} className="container-editorial reveal-up">
         {/* Header */}
         <div className="text-center mb-16 md:mb-20">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-foreground/40 mb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-foreground/65 mb-6">
             {t("about.eyebrow")}
           </p>
           <h2 className="font-display text-4xl md:text-6xl lg:text-7xl leading-[0.95] text-balance">
@@ -66,7 +66,7 @@ export const About = () => {
         </div>
 
         {/* Closing */}
-        <p className="font-mono text-[11px] uppercase tracking-widest text-foreground/30 text-center mt-16">
+        <p className="font-mono text-xs uppercase tracking-widest text-foreground/65 text-center mt-16">
           {t("about.closing")}
         </p>
       </div>

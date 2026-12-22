@@ -1,3 +1,9 @@
+import "@fontsource/dm-serif-display/400.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import { whatsappLink } from "@/lib/site-config";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
@@ -21,15 +27,15 @@ const SERVICES: Service[] = [
 ];
 
 const STAFF = [
-  { name: "Claudia Renaud", role: "Esteticista facial · directora", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" },
-  { name: "Marta Vidal", role: "Especialista láser & cuerpo", img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" },
-  { name: "Sofía Reig", role: "Manicurista · pedicurista", img: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400&q=80" },
+  { name: "Claudia Renaud", role: "Esteticista facial · directora", img: "/demos-img/photo-1573496359142.jpg" },
+  { name: "Marta Vidal", role: "Especialista láser & cuerpo", img: "/demos-img/photo-1438761681033.jpg" },
+  { name: "Sofía Reig", role: "Manicurista · pedicurista", img: "/demos-img/photo-1531123897727.jpg" },
 ];
 
 const TESTIMONIALS = [
-  { name: "Lucía Marín", text: "Llevo dos años yendo cada cuatro semanas. Claudia tiene unas manos prodigiosas y la app me avisa siempre la noche antes. Cero esfuerzo.", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" },
-  { name: "Andrea Solé", text: "El láser ha sido la mejor inversión. Marta me explicó todo con calma y los resultados después de 5 sesiones son increíbles.", img: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&q=80" },
-  { name: "Carmen Olivares", text: "Reservo desde el móvil en 30 segundos. Y si tengo que cambiar la cita, lo hago yo misma sin llamar a nadie. Justo lo que necesitaba.", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80" },
+  { name: "Lucía Marín", text: "Llevo dos años yendo cada cuatro semanas. Claudia tiene unas manos prodigiosas y la app me avisa siempre la noche antes. Cero esfuerzo.", img: "/demos-img/photo-1494790108377.jpg" },
+  { name: "Andrea Solé", text: "El láser ha sido la mejor inversión. Marta me explicó todo con calma y los resultados después de 5 sesiones son increíbles.", img: "/demos-img/photo-1487412720507.jpg" },
+  { name: "Carmen Olivares", text: "Reservo desde el móvil en 30 segundos. Y si tengo que cambiar la cita, lo hago yo misma sin llamar a nadie. Justo lo que necesitaba.", img: "/demos-img/photo-1544005313.jpg" },
 ];
 
 const SLOTS = ["09:30", "11:00", "12:30", "16:00", "17:30", "19:00"];
@@ -196,7 +202,7 @@ const BeautyDemo = () => {
             </div>
             <div className="grid grid-cols-3 gap-3 md:gap-6 mt-14 pt-10 border-t" style={{ borderColor: "var(--lm-line)" }}>
               {[
-                { v: "4.9", l: "puntuación Treatwell" },
+                { v: "4.9", l: "puntuación media" },
                 { v: "8 años", l: "cuidando piel" },
                 { v: "1.2k+", l: "clientas habituales" },
               ].map(s => (
@@ -522,16 +528,16 @@ const BeautyDemo = () => {
       <footer className="py-12 border-t" style={{ borderColor: "var(--lm-line)" }}>
         <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-sm" style={{ color: "var(--lm-mute)" }}>
           <div className="lm-display text-2xl" style={{ color: "var(--lm-ink)" }}>Lumière Studio</div>
-          <div>Calle Aribau 142 · 08036 Barcelona · 932 17 04 88</div>
+          <div>Calle Aribau 142 · 08036 Barcelona · 930 00 00 00</div>
           <Link to="/#demos" className="flex items-center gap-2 hover:text-[var(--lm-gold-deep)]">
-            <ArrowLeft className="w-3 h-3" /> Demo de aXory
+            <ArrowLeft className="w-3 h-3" /> Demo de aXory · Negocio ficticio
           </Link>
         </div>
       </footer>
 
       {/* WhatsApp FAB */}
       <a
-        href="https://wa.me/34932170488?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20en%20Lumi%C3%A8re"
+        href={whatsappLink("Hola, he visto la demo «Lumière Studio» y quiero algo así para mi negocio.")}
         target="_blank" rel="noreferrer"
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center transition-transform hover:scale-110"
         style={{ background: "#25D366", color: "white", boxShadow: "0 10px 30px rgba(37,211,102,0.4)" }}

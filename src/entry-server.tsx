@@ -5,6 +5,7 @@ import { I18nProvider } from "@/lib/i18n";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppRoutes } from "./App";
 
+export { legalPages } from "@/content/legal-pages";
 export { seoPages, landingLd, organizationLd, HOME_SEO, SITE_URL } from "@/content/seo-pages";
 
 export const render = (url: string) =>

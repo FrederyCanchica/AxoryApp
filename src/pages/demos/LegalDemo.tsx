@@ -54,10 +54,10 @@ const LegalDemo = () => {
           --lg-gold: #B8945C;
           background: var(--lg-cream);
           color: var(--lg-navy);
-          font-family: 'Inter', system-ui, sans-serif;
+          font-family: 'Inter Variable', system-ui, sans-serif;
         }
-        .lg-display { font-family: 'Fraunces', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
-        .lg-mono { font-family: 'JetBrains Mono', monospace; }
+        .lg-display { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+        .lg-mono { font-family: 'JetBrains Mono Variable', monospace; }
         .lg-cta {
           background: var(--lg-navy);
           color: var(--lg-cream);
@@ -89,7 +89,7 @@ const LegalDemo = () => {
         }
         .lg-ghost:hover { background: var(--lg-navy); color: var(--lg-cream); }
         .lg-eyebrow {
-          font-family: 'JetBrains Mono', monospace;
+          font-family: 'JetBrains Mono Variable', monospace;
           font-size: 11px;
           text-transform: uppercase;
           letter-spacing: 0.22em;
@@ -194,7 +194,7 @@ const LegalDemo = () => {
             </div>
             <div className="absolute -bottom-6 -left-6 p-6 max-w-[260px]" style={{ background: "var(--lg-navy)", color: "var(--lg-cream)" }}>
               <Award className="w-6 h-6 mb-3" style={{ color: "var(--lg-gold)" }} />
-              <div className="lg-display text-xl leading-tight">Bufete reconocido por el ICAM</div>
+              <div className="lg-display text-xl leading-tight">Trato cercano, criterio profesional</div>
             </div>
           </div>
         </div>
@@ -505,9 +505,9 @@ const LegalDemo = () => {
 
       <footer className="py-10 border-t" style={{ borderColor: "rgba(15,37,64,0.1)" }}>
         <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-sm" style={{ color: "var(--lg-mute)" }}>
-          <div>© 2025 Legalis &amp; Co · Colegiado ICAM 12.345</div>
+          <div>© 2025 Legalis &amp; Co</div>
           <Link to="/#demos" className="flex items-center gap-2 hover:text-[var(--lg-navy)]">
-            <ArrowLeft className="w-3 h-3" /> Demo de aXory
+            <ArrowLeft className="w-3 h-3" /> Demo de aXory · Negocio ficticio
           </Link>
         </div>
       </footer>
