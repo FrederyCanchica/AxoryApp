@@ -49,8 +49,14 @@ const load = async (): Promise<Botpress> => {
     bp.on("webchat:ready", resolve);
     setTimeout(() => reject(new Error("Botpress no respondió")), READY_TIMEOUT_MS);
   });
-  await Promise.all([loadScript(SCRIPTS[1]), isReady]);
-  hideNativeButton();
+  // El botón nativo aparece antes de "ready", y también si la conexión falla.
+  const hiding = setInterval(hideNativeButton, 50);
+  try {
+    await Promise.all([loadScript(SCRIPTS[1]), isReady]);
+  } finally {
+    clearInterval(hiding);
+    hideNativeButton();
+  }
   return bp;
 };
 
