@@ -137,9 +137,9 @@ const ClinicDashboard = () => {
         </div>
 
         {/* n8n Flow + CRM patient card */}
-        <div className="grid lg:grid-cols-5 gap-5">
+        <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-5 gap-5">
           {/* n8n Flow */}
-          <div className="vc-card-static p-7 lg:col-span-3">
+          <div className="vc-card-static min-w-0 p-7 lg:col-span-3">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h3 className="vc-display text-2xl">Flujo de automatización</h3>
@@ -209,8 +209,8 @@ const ClinicDashboard = () => {
               </div>
 
               <div className="space-y-3 text-sm">
-                <Field icon={Phone} label="Teléfono" value="+34 612 84 39 27" />
-                <Field icon={Mail} label="Email" value="antonio.silva@gmail.com" />
+                <Field icon={Phone} label="Teléfono" value="+34 600 000 000" />
+                <Field icon={Mail} label="Email" value="antonio.silva@example.com" />
                 <Field icon={MapPin} label="Dirección" value="C/ Mayor 12, Madrid" />
                 <Field icon={Activity} label="Síntomas detectados" value="Dolor torácico opresivo · esfuerzo" highlight />
                 <Field icon={Calendar} label="Cita asignada" value="Cardiología · 27/04 10:00" />

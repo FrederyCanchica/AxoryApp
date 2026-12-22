@@ -7,7 +7,7 @@ import { Menu, X } from "lucide-react";
 import { useMagneticEffect } from "@/hooks/use-magnetic";
 
 export const Navbar = () => {
-  const { t, lang, setLang } = useI18n();
+  const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
@@ -58,13 +58,6 @@ export const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-3">
-          <button
-            onClick={() => setLang(lang === "es" ? "en" : "es")}
-            className="font-mono text-[11px] uppercase tracking-[0.18em] transition-colors text-graphite/75 hover:text-oxblood-glow"
-            aria-label="Toggle language"
-          >
-            {lang === "es" ? "EN" : "ES"}
-          </button>
           <Button asChild variant="pill" size="pillSm" className="hidden md:inline-flex">
             <a ref={ctaRef} href={onHome ? "#contact" : "/#contact"}>
               {t("nav.cta")}
@@ -73,7 +66,8 @@ export const Navbar = () => {
           <button
             className="lg:hidden p-2 text-graphite"
             onClick={() => setOpen(!open)}
-            aria-label="Menu"
+            aria-label="Menú"
+            aria-expanded={open}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

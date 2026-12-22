@@ -24,7 +24,7 @@ There is no separate typecheck script; `tsc` is invoked as part of `vite build`.
 
 ### Two site "zones"
 
-1. **Main landing page** (`src/pages/Index.tsx`) — a single scrolling page composed of section components from `src/components/site/*` (`Hero`, `ProblemSolution`, `Demos`, `Process`, `About`, `Pricing`, `Testimonials`, `LeadMagnet`, `FAQ`, `Contact`, `Footer`, plus a persistent `WhatsAppFab`). Routing anchors like `/#demos`, `/#pricing`, `/#contact` are used for in-page navigation from other pages.
+1. **Main landing page** (`src/pages/Index.tsx`) — a single scrolling page composed of section components from `src/components/site/*` (`Hero`, `ProblemSolution`, `Demos`, `Process`, `About`, `Pricing`, `LeadMagnet`, `FAQ`, `Contact`, `Footer`, plus a persistent `FloatingContact` with the chat launcher and `WhatsAppFab`). Routing anchors like `/#demos`, `/#pricing`, `/#contact` are used for in-page navigation from other pages.
 2. **Demo pages** (`src/pages/demos/*`) — each is a fully self-contained fictional client site reachable at `/demos/<slug>` (see route table in `src/App.tsx`). Most demos (Tattoo, Barber, Local, Mechanic, Legal, Restaurant, Beauty, LegalPardo) are single large files (100–550+ lines) wrapped in the shared `DemoLayout` component (`src/components/site/DemoLayout.tsx`), which provides a consistent header/hero/CTA-footer shell. The **Clinic demo** (`src/pages/demos/clinic/*`) is the exception: it's a multi-route sub-app with its own `ClinicLayout` (nested `<Route>` with an `Outlet`, own header/footer, own AI-chat widget, own scoped CSS-in-JS design tokens via a `<style>` block with `--vc-*` custom properties) rather than reusing `DemoLayout`. When adding a new demo, prefer the single-file + `DemoLayout` pattern unless the demo genuinely needs multiple sub-routes.
 
 Demo pages intentionally simulate product behavior with local component state and `setTimeout`-driven scripts (e.g. `ClinicLayout`'s scripted AI chat conversation) rather than calling any real backend — there is no server in this repo.
@@ -33,7 +33,7 @@ Demo pages intentionally simulate product behavior with local component state an
 
 The main site (not the demos, which mostly define their own look) uses a consistent "editorial" visual language defined in `src/index.css` + `tailwind.config.ts`:
 - Custom color tokens: `carbon`, `graphite`/`graphite-soft`, `bone`/`bone-dim`, `oxblood`/`oxblood-glow` (all HSL CSS variables), alongside the standard shadcn tokens (`background`, `foreground`, `primary`, etc.)
-- Custom fonts: `font-display` (Fraunces, for headlines), `font-mono` (JetBrains Mono, for eyebrow/label text), default `font-sans` (Inter)
+- Custom fonts: `font-display` (Plus Jakarta Sans, for headlines; the logo stays in Fraunces), `font-mono` (JetBrains Mono, for eyebrow/label text), default `font-sans` (Inter)
 - Utility classes: `.container-editorial` (page container), `.label-eyebrow` (uppercase mono kicker text), `.grain` (noise texture overlay)
 - Animation/scroll hooks in `src/hooks`: `use-reveal.ts` (IntersectionObserver-based fade/stagger-in via `.reveal` / `.reveal-item` classes), `use-stagger-reveal.ts`, `use-cursor-glow.ts`, `use-magnetic.ts` (magnetic hover effect on buttons/links)
 
@@ -41,11 +41,15 @@ shadcn/ui primitives live in `src/components/ui/*` and are managed via `componen
 
 ### i18n
 
-`src/lib/i18n.tsx` implements a minimal custom i18n system — no external library. All UI copy lives in a single flat `dict` object keyed by dotted string keys (e.g. `"hero.title"`) for `es` and `en`. Language is picked up from `localStorage["mr_lang"]` (default `es`) and exposed via the `useI18n()` hook (`{ lang, setLang, t }`). Demo pages under `src/pages/demos/*` are **not** wired into this i18n system — their copy is hardcoded Spanish, since they're static sales demos, not part of the translatable main site. When adding copy to the main site, add both `es` and `en` entries to the `dict` in `i18n.tsx` rather than hardcoding strings.
+`src/lib/i18n.tsx` holds the main-site copy in one flat `dict` keyed by dotted strings (e.g. `"hero.title"`), read with `t()` from `useI18n()`. The site is **Spanish only** (Spain). Demo pages, SEO landings (`src/content/seo-pages.ts`) and legal pages (`src/content/legal-pages.ts`) keep their own hardcoded Spanish copy.
+
+Do not publish figures, client names or testimonials that aXory cannot prove. The demos are fictional businesses and must say so.
 
 ### Site configuration & lead capture
 
-`src/lib/site-config.ts` centralizes brand name, WhatsApp number, Calendly URL, contact email, and the Make.com lead-capture webhook URL (`siteConfig.leadsWebhookUrl`). Forms (e.g. `LeadMagnet.tsx`, `Contact.tsx`) validate input with `zod` then POST JSON directly to that webhook; if the webhook isn't configured they fall back to a `mailto:` link. `whatsappLink(msg?)` builds a `wa.me` deep link using `siteConfig.whatsappNumber`. Update values here rather than hardcoding contact info elsewhere.
+`src/lib/site-config.ts` centralizes brand name, WhatsApp number, Calendly URL, contact email, and the Make.com lead-capture webhook URL (`siteConfig.leadsWebhookUrl`). Forms (e.g. `LeadMagnet.tsx`, `Contact.tsx`) validate input with `zod` then POST JSON directly to that webhook; if the webhook isn't configured they fall back to a `mailto:` link. `whatsappLink(msg?)` builds a `wa.me` deep link using `siteConfig.whatsappNumber`. Update values here rather than hardcoding contact info elsewhere. `siteConfig.legal` and `siteConfig.social` are hidden on the site while empty.
+
+The Botpress chat (`src/lib/botpress.ts`, `ChatLauncher.tsx`) loads only after the visitor clicks, so the site needs no cookie banner. Fonts are self-hosted with Fontsource. Any new third-party host must be added to the CSP in `vercel.json`, and to the privacy and cookie policies if it handles visitor data.
 
 ### Testing
 

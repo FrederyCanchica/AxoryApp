@@ -1,14 +1,12 @@
-import { useI18n } from "@/lib/i18n";
-
 const ITEMS = [
-  "Smart Presence",
-  "Smart Booking",
-  "AI Receptionist",
-  "n8n Automation",
-  "Sistemas de Marca",
-  "SUBE las Ventas",
-  "Funnels de WhatsApp",
-  "Sync de Calendario",
+  "Páginas web",
+  "Reservas online",
+  "Asistentes con IA",
+  "Automatizaciones",
+  "Redes sociales",
+  "SEO local",
+  "WhatsApp para tu negocio",
+  "Citas en tu calendario",
 ];
 
 export const Marquee = () => {

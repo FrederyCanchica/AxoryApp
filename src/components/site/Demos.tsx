@@ -15,9 +15,9 @@ import legalPardo from "@/assets/demo-legal-pardo.jpg";
 type DemoItem = {
   slug: string;
   brand: string;
-  niche: { es: string; en: string };
-  pkg: "Smart Presence" | "Smart Booking" | "AI Receptionist";
-  desc: { es: string; en: string };
+  niche: string;
+  pkg: "Web esencial" | "Web con reservas" | "Asistente IA";
+  desc: string;
   img: string;
 };
 
@@ -25,34 +25,25 @@ const initialDemos: DemoItem[] = [
   {
     slug: "taller-mecanico",
     brand: "NitroFix",
-    niche: { es: "Taller mecánico", en: "Auto repair shop" },
-    pkg: "Smart Presence",
-    desc: {
-      es: "Presencia digital industrial con captación de presupuestos y reservas online.",
-      en: "Industrial digital presence with online quoting and booking capture.",
-    },
+    niche: "Taller mecánico",
+    pkg: "Web esencial",
+    desc: "Presencia digital industrial con captación de presupuestos y reservas online.",
     img: mechanic,
   },
   {
     slug: "gestoria-pro",
     brand: "Legalis & Co",
-    niche: { es: "Gestoría fiscal", en: "Tax advisory" },
-    pkg: "Smart Booking",
-    desc: {
-      es: "Reservas integradas, área de cliente y flujos para asesores ocupados.",
-      en: "Integrated bookings, client portal and flows for busy advisors.",
-    },
+    niche: "Gestoría fiscal",
+    pkg: "Web con reservas",
+    desc: "Reservas integradas, área de cliente y flujos para asesores ocupados.",
     img: legal,
   },
   {
     slug: "clinica-vital",
     brand: "VitalCenter",
-    niche: { es: "Clínica médica", en: "Medical clinic" },
-    pkg: "AI Receptionist",
-    desc: {
-      es: "Recepcionista IA que cualifica pacientes y agenda en el CRM 24/7.",
-      en: "AI receptionist that qualifies patients and books in the CRM 24/7.",
-    },
+    niche: "Clínica médica",
+    pkg: "Asistente IA",
+    desc: "Recepcionista IA que cualifica pacientes y agenda en el CRM 24/7.",
     img: clinic,
   },
 ];
@@ -61,34 +52,25 @@ const expandedDemos: DemoItem[] = [
   {
     slug: "restaurante-gourmet",
     brand: "Sal & Olivo",
-    niche: { es: "Restaurante mediterráneo", en: "Mediterranean restaurant" },
-    pkg: "Smart Presence",
-    desc: {
-      es: "Carta digital, galería editorial y reservas con confirmación visual.",
-      en: "Digital menu, editorial gallery and bookings with visual confirmation.",
-    },
+    niche: "Restaurante mediterráneo",
+    pkg: "Web esencial",
+    desc: "Carta digital, galería editorial y reservas con confirmación visual.",
     img: restaurant,
   },
   {
     slug: "centro-estetica",
     brand: "Lumière Studio",
-    niche: { es: "Centro de estética", en: "Beauty & wellness studio" },
-    pkg: "Smart Booking",
-    desc: {
-      es: "Motor de reservas en 4 pasos, bonos digitales y sincronización automática.",
-      en: "4-step booking engine, digital vouchers and automatic sync.",
-    },
+    niche: "Centro de estética",
+    pkg: "Web con reservas",
+    desc: "Motor de reservas en 4 pasos, bonos digitales y sincronización automática.",
     img: beauty,
   },
   {
     slug: "despacho-legal",
     brand: "Pardo & Asociados",
-    niche: { es: "Despacho de abogados", en: "Law firm" },
-    pkg: "AI Receptionist",
-    desc: {
-      es: "Lex IA cualifica casos y agenda videollamadas con el abogado adecuado.",
-      en: "Lex AI qualifies cases and schedules video calls with the right lawyer.",
-    },
+    niche: "Despacho de abogados",
+    pkg: "Asistente IA",
+    desc: "Lex IA cualifica casos y agenda videollamadas con el abogado adecuado.",
     img: legalPardo,
   },
 ];
@@ -96,7 +78,7 @@ const expandedDemos: DemoItem[] = [
 const STORAGE_KEY = "mr_showroom_expanded";
 
 export const Demos = () => {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const ref = useReveal<HTMLDivElement>();
   const [expanded, setExpanded] = useState(false);
 
@@ -124,7 +106,7 @@ export const Demos = () => {
       >
         <img
           src={d.img}
-          alt={`${d.brand} — ${d.niche[lang]}`}
+          alt={`${d.brand} — ${d.niche}`}
           loading="lazy"
           width={1200}
           height={1500}
@@ -156,7 +138,7 @@ export const Demos = () => {
               {d.brand}
             </h3>
             <p className="font-mono text-[14px] uppercase tracking-wider text-white/50 mt-[2px] truncate">
-              {d.desc[lang]}
+              {d.desc}
             </p>
           </div>
           <div className="flex flex-col gap-2 shrink-0">
@@ -164,13 +146,13 @@ export const Demos = () => {
               className="font-mono uppercase text-[12px] tracking-wider text-white border border-white/20 hover:border-white/60 transition-colors px-[14px] py-[10px] text-center"
               style={{ borderRadius: 2 }}
             >
-              {lang === "es" ? "Ver demo" : "View demo"}
+              Ver demo
             </span>
             <span
               className="font-mono uppercase text-[12px] tracking-wider text-black bg-[#FCA311] px-[14px] py-[6px] text-center"
               style={{ borderRadius: 2 }}
             >
-              {lang === "es" ? "Lo quiero →" : "I want it →"}
+              Lo quiero →
             </span>
           </div>
         </div>
@@ -188,6 +170,7 @@ export const Demos = () => {
           <p className="font-display text-4xl md:text-6xl lg:text-7xl leading-[0.95] text-balance mt-8">
             {t("demos.body")}
           </p>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-graphite/75">{t("demos.note")}</p>
         </div>
 
         {/* Grid inicial */}
@@ -223,9 +206,7 @@ export const Demos = () => {
             size="pill"
           >
             <span>
-              {expanded
-                ? lang === "es" ? "Ver menos" : "Show less"
-                : lang === "es" ? "Ver más proyectos" : "See more projects"}
+              {expanded ? "Ver menos" : "Ver más demos"}
             </span>
             <ChevronDown
               className={`h-4 w-4 transition-transform duration-500 ${
@@ -243,7 +224,7 @@ export const Demos = () => {
             size="pill"
           >
             <a href="#contact">
-              {lang === "es" ? "Quiero una para mi negocio" : "I want one for my business"}
+              Quiero una para mi negocio
             </a>
           </Button>
         </div>

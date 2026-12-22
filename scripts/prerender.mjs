@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const ssr = await import(pathToFileURL(path.join(root, "dist-ssr", "entry-server.js")).href);
-const { render, seoPages, landingLd, organizationLd, HOME_SEO, SITE_URL } = ssr;
+const { render, seoPages, legalPages, landingLd, organizationLd, HOME_SEO, SITE_URL } = ssr;
 
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -48,6 +48,20 @@ for (const p of seoPages) {
   const jsonLd = landingLd(p).map((o) => ld(o)).join("\n");
   write(`/${p.slug}`, withBody(setHead(template, { title: p.title, description: p.description, url, jsonLd }), `/${p.slug}`));
 }
+
+// Páginas legales (accesibles desde el footer; fuera del sitemap)
+for (const p of legalPages) {
+  const url = `${SITE_URL}/${p.slug}`;
+  write(`/${p.slug}`, withBody(setHead(template, { title: p.title, description: p.description, url, jsonLd: "" }), `/${p.slug}`));
+}
+
+// 404 con contenido propio y sin indexar
+fs.writeFileSync(
+  path.join(dist, "404.html"),
+  withBody(template, "/404")
+    .replace(/<title>[^<]*<\/title>/, "<title>Página no encontrada | aXory</title>")
+    .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex" />'),
+);
 
 // Sitemap
 const today = new Date().toISOString().slice(0, 10);

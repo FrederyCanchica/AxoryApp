@@ -47,7 +47,7 @@ const ClinicHome = () => {
               {[
                 { v: "24/7", l: "asistente IA" },
                 { v: "<2 min", l: "para citar" },
-                { v: "4.9★", l: "Doctoralia" },
+                { v: "4.9★", l: "Opiniones" },
               ].map((s) => (
                 <div key={s.l} className="min-w-0">
                   <div className="vc-display text-2xl md:text-4xl truncate" style={{ color: "var(--vc-mint-dark)" }}>{s.v}</div>

@@ -1,3 +1,9 @@
+import "@fontsource/dm-serif-display/400.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import { whatsappLink } from "@/lib/site-config";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
@@ -196,7 +202,7 @@ const BeautyDemo = () => {
             </div>
             <div className="grid grid-cols-3 gap-3 md:gap-6 mt-14 pt-10 border-t" style={{ borderColor: "var(--lm-line)" }}>
               {[
-                { v: "4.9", l: "puntuación Treatwell" },
+                { v: "4.9", l: "puntuación media" },
                 { v: "8 años", l: "cuidando piel" },
                 { v: "1.2k+", l: "clientas habituales" },
               ].map(s => (
@@ -522,16 +528,16 @@ const BeautyDemo = () => {
       <footer className="py-12 border-t" style={{ borderColor: "var(--lm-line)" }}>
         <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-sm" style={{ color: "var(--lm-mute)" }}>
           <div className="lm-display text-2xl" style={{ color: "var(--lm-ink)" }}>Lumière Studio</div>
-          <div>Calle Aribau 142 · 08036 Barcelona · 932 17 04 88</div>
+          <div>Calle Aribau 142 · 08036 Barcelona · 930 00 00 00</div>
           <Link to="/#demos" className="flex items-center gap-2 hover:text-[var(--lm-gold-deep)]">
-            <ArrowLeft className="w-3 h-3" /> Demo de aXory
+            <ArrowLeft className="w-3 h-3" /> Demo de aXory · Negocio ficticio
           </Link>
         </div>
       </footer>
 
       {/* WhatsApp FAB */}
       <a
-        href="https://wa.me/34932170488?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20en%20Lumi%C3%A8re"
+        href={whatsappLink("Hola, he visto la demo «Lumière Studio» y quiero algo así para mi negocio.")}
         target="_blank" rel="noreferrer"
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center transition-transform hover:scale-110"
         style={{ background: "#25D366", color: "white", boxShadow: "0 10px 30px rgba(37,211,102,0.4)" }}

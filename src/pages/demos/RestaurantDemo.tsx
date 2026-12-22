@@ -1,7 +1,17 @@
+import "@fontsource/cormorant-garamond/300.css";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/italiana/400.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import { whatsappLink } from "@/lib/site-config";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
-  ArrowLeft, MapPin, Clock, Phone, Instagram, Facebook, MessageCircle,
+  ArrowLeft, MapPin, Clock, Phone, MessageCircle,
   Leaf, WheatOff, Star, Calendar, Users, Check, ChevronDown, Menu, X
 } from "lucide-react";
 import restaurantHero from "@/assets/demo-restaurant.jpg";
@@ -78,6 +88,7 @@ const HOURS = [
 const RestaurantDemo = () => {
   const [form, setForm] = useState({ name: "", date: "", time: "21:00", guests: 2, phone: "" });
   const [confirmed, setConfirmed] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>("Para empezar");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
@@ -231,11 +242,11 @@ const RestaurantDemo = () => {
               <img src={restaurantHero} alt="Plato de cocina mediterránea" className="w-full h-full object-cover" />
             </div>
             <div className="absolute -bottom-5 -left-5 px-6 py-4 max-w-[240px]" style={{ background: "var(--so-cream)", border: "1px solid var(--so-line)" }}>
-              <div className="so-tracking text-[9px] mb-2" style={{ color: "var(--so-mute)" }}>guía Repsol 2024</div>
+              <div className="so-tracking text-[9px] mb-2" style={{ color: "var(--so-mute)" }}>Producto de temporada</div>
               <div className="flex items-center gap-1" style={{ color: "var(--so-terracotta)" }}>
                 {[1,2,3].map(n => <Leaf key={n} className="w-4 h-4" fill="currentColor" />)}
               </div>
-              <div className="text-sm mt-2" style={{ color: "var(--so-ink)" }}>Tres soles. Cocina honesta y con criterio.</div>
+              <div className="text-sm mt-2" style={{ color: "var(--so-ink)" }}>Cocina honesta y con criterio.</div>
             </div>
           </div>
         </div>
@@ -377,7 +388,7 @@ const RestaurantDemo = () => {
               Reservamos hasta para 8 comensales online. Para grupos mayores o eventos privados, llámanos directamente.
             </p>
             <div className="space-y-4 text-sm" style={{ color: "rgba(244,237,224,0.85)" }}>
-              <div className="flex items-center gap-3"><Phone className="w-4 h-4" style={{ color: "var(--so-gold)" }} /> 963 27 14 88</div>
+              <div className="flex items-center gap-3"><Phone className="w-4 h-4" style={{ color: "var(--so-gold)" }} /> 960 00 00 00</div>
               <div className="flex items-center gap-3"><MessageCircle className="w-4 h-4" style={{ color: "var(--so-gold)" }} /> WhatsApp directo</div>
             </div>
           </div>
@@ -463,20 +474,25 @@ const RestaurantDemo = () => {
           <div>
             <div className="so-tracking mb-3" style={{ color: "var(--so-terracotta)" }}>Contacto directo</div>
             <ul className="space-y-2 text-sm">
-              <li className="flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> 963 27 14 88</li>
-              <li className="flex items-center gap-2"><MessageCircle className="w-3.5 h-3.5" /> hola@salyolivo.es</li>
+              <li className="flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> 960 00 00 00</li>
+              <li className="flex items-center gap-2"><MessageCircle className="w-3.5 h-3.5" /> hola@salyolivo.example</li>
             </ul>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-6 mt-10">
-          <div className="aspect-[16/6] overflow-hidden" style={{ background: "var(--so-cream)" }}>
-            <iframe
-              title="Sal & Olivo en el mapa"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=-0.378%2C39.460%2C-0.366%2C39.470&layer=mapnik&marker=39.4647%2C-0.3725"
-              className="w-full h-full"
-              style={{ border: 0, filter: "sepia(0.2) saturate(0.7)" }}
-              loading="lazy"
-            />
+          <div className="aspect-[16/6] min-h-[220px] w-full overflow-hidden" style={{ background: "var(--so-cream)" }}>
+            {mapOpen ? (
+              <iframe
+                title="Sal & Olivo en el mapa"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-0.378%2C39.460%2C-0.366%2C39.470&layer=mapnik&marker=39.4647%2C-0.3725"
+                className="w-full h-full"
+                style={{ border: 0, filter: "sepia(0.2) saturate(0.7)" }}
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center">
+                <button onClick={() => setMapOpen(true)} className="so-cta">Ver mapa <MapPin className="w-3.5 h-3.5" /></button>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -486,14 +502,6 @@ const RestaurantDemo = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-wrap items-center justify-between gap-6 mb-8 pb-8 border-b" style={{ borderColor: "rgba(244,237,224,0.1)" }}>
             <div className="so-display text-3xl">Sal & Olivo</div>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-[var(--so-terracotta)]" style={{ border: "1px solid rgba(244,237,224,0.2)" }}>
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-[var(--so-terracotta)]" style={{ border: "1px solid rgba(244,237,224,0.2)" }}>
-                <Facebook className="w-4 h-4" />
-              </a>
-            </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 text-xs" style={{ color: "rgba(244,237,224,0.55)" }}>
             <div>© 2025 Sal & Olivo · Cocina mediterránea</div>
@@ -501,7 +509,7 @@ const RestaurantDemo = () => {
               Disponemos de carta de alérgenos completa. Consulte a nuestro personal sobre intolerancias alimentarias.
             </div>
             <Link to="/#demos" className="flex items-center gap-2 hover:text-[var(--so-gold)]">
-              <ArrowLeft className="w-3 h-3" /> Demo de aXory
+              <ArrowLeft className="w-3 h-3" /> Demo de aXory · Negocio ficticio
             </Link>
           </div>
         </div>
@@ -509,7 +517,7 @@ const RestaurantDemo = () => {
 
       {/* WhatsApp FAB */}
       <a
-        href="https://wa.me/34963271488?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20mesa%20en%20Sal%20%26%20Olivo"
+        href={whatsappLink("Hola, he visto la demo «Sal & Olivo» y quiero algo así para mi negocio.")}
         target="_blank" rel="noreferrer"
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center transition-transform hover:scale-110"
         style={{ background: "#25D366", color: "white", boxShadow: "0 10px 30px rgba(37,211,102,0.4)" }}

@@ -1,3 +1,5 @@
+import "@fontsource/libre-caslon-text/400.css";
+import "@fontsource/libre-caslon-text/700.css";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -139,8 +141,8 @@ const LegalPardoDemo = () => {
           font-family: 'Manrope', system-ui, sans-serif;
         }
         .pa-display { font-family: 'Libre Caslon Text', 'Times New Roman', serif; font-weight: 400; letter-spacing: -0.01em; }
-        .pa-mono { font-family: 'JetBrains Mono', monospace; }
-        .pa-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pa-gold); }
+        .pa-mono { font-family: 'JetBrains Mono Variable', monospace; }
+        .pa-eyebrow { font-family: 'JetBrains Mono Variable', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pa-gold); }
         .pa-cta {
           background: var(--pa-slate); color: var(--pa-white);
           padding: 16px 28px; font-size: 12px; letter-spacing: 0.18em;
@@ -419,7 +421,7 @@ const LegalPardoDemo = () => {
             </p>
             <div className="space-y-4 text-sm">
               <div className="flex items-center gap-3"><Phone className="w-4 h-4" style={{ color: "var(--pa-gold)" }} /> 91 458 22 30</div>
-              <div className="flex items-center gap-3"><Mail className="w-4 h-4" style={{ color: "var(--pa-gold)" }} /> despacho@pardoabogados.es</div>
+              <div className="flex items-center gap-3"><Mail className="w-4 h-4" style={{ color: "var(--pa-gold)" }} /> despacho@pardo.example</div>
               <div className="flex items-center gap-3"><MapPin className="w-4 h-4" style={{ color: "var(--pa-gold)" }} /> Calle Velázquez 78, 28006 Madrid</div>
             </div>
           </div>
@@ -485,9 +487,9 @@ const LegalPardoDemo = () => {
       <footer className="py-10 border-t" style={{ borderColor: "var(--pa-line)", background: "var(--pa-white)" }}>
         <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-sm" style={{ color: "var(--pa-stone)" }}>
           <div className="pa-display text-xl" style={{ color: "var(--pa-slate)" }}>Pardo & Asociados</div>
-          <div>Colegiados ICAM · 27 años de despacho</div>
+          <div>27 años de despacho</div>
           <Link to="/#demos" className="flex items-center gap-2 hover:text-[var(--pa-gold)]">
-            <ArrowLeft className="w-3 h-3" /> Demo de aXory
+            <ArrowLeft className="w-3 h-3" /> Demo de aXory · Negocio ficticio
           </Link>
         </div>
       </footer>

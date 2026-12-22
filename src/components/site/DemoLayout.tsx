@@ -1,11 +1,10 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { WhatsAppFab } from "@/components/site/WhatsAppFab";
+import { FloatingContact } from "@/components/site/FloatingContact";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { useI18n } from "@/lib/i18n";
 
 interface DemoLayoutProps {
   index: string;
@@ -17,7 +16,10 @@ interface DemoLayoutProps {
 }
 
 export const DemoLayout = ({ index, kicker, title, intro, heroImg, children }: DemoLayoutProps) => {
-  const { t } = useI18n();
+  useEffect(() => {
+    document.title = `${title.split(" — ")[0]} · Demo de aXory`;
+  }, [title]);
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
@@ -28,7 +30,7 @@ export const DemoLayout = ({ index, kicker, title, intro, heroImg, children }: D
             to="/#demos"
             className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-graphite/60 hover:text-oxblood-glow mb-10 transition-colors"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Showroom
+            <ArrowLeft className="h-3.5 w-3.5" /> Demos
           </Link>
 
           <div className="grid lg:grid-cols-12 gap-10 items-end">
@@ -43,6 +45,7 @@ export const DemoLayout = ({ index, kicker, title, intro, heroImg, children }: D
             </div>
             <div className="lg:col-span-4">
               <p className="text-graphite/75 leading-relaxed">{intro}</p>
+              <p className="mt-4 text-sm text-graphite/70">Demo de un negocio ficticio.</p>
             </div>
           </div>
 
@@ -73,7 +76,7 @@ export const DemoLayout = ({ index, kicker, title, intro, heroImg, children }: D
       </section>
 
       <Footer />
-      <WhatsAppFab />
+      <FloatingContact />
     </main>
   );
 };

@@ -1,3 +1,4 @@
+import { whatsappLink } from "@/lib/site-config";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Wrench, Gauge, Cog, ShieldCheck, Zap, Phone, MapPin, Clock, MessageCircle, ChevronRight, Menu, X } from "lucide-react";
@@ -17,8 +18,6 @@ const GALLERY = [
   "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900&q=80",
   "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=900&q=80",
   "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80",
-  "https://images.unsplash.com/photo-1597007030739-6d2e7172ee6c?w=900&q=80",
-  "https://images.unsplash.com/photo-1605557202138-cd9b4d6e8a8e?w=900&q=80",
 ];
 
 const MechanicDemo = () => {
@@ -41,10 +40,10 @@ const MechanicDemo = () => {
           --nf-yellow: #F2FF00;
           background: var(--nf-asphalt);
           color: var(--nf-white);
-          font-family: 'Inter', system-ui, sans-serif;
+          font-family: 'Inter Variable', system-ui, sans-serif;
         }
-        .nf-display { font-family: 'Fraunces', Georgia, serif; }
-        .nf-mono { font-family: 'JetBrains Mono', monospace; }
+        .nf-display { font-family: 'Fraunces Variable', Georgia, serif; }
+        .nf-mono { font-family: 'JetBrains Mono Variable', monospace; }
         .nf-stripe {
           background-image: repeating-linear-gradient(
             45deg,
@@ -61,7 +60,7 @@ const MechanicDemo = () => {
         .nf-cta {
           background: var(--nf-orange);
           color: #000;
-          font-family: 'JetBrains Mono', monospace;
+          font-family: 'JetBrains Mono Variable', monospace;
           text-transform: uppercase;
           letter-spacing: 0.15em;
           font-size: 12px;
@@ -78,7 +77,7 @@ const MechanicDemo = () => {
         .nf-ghost {
           background: transparent; color: var(--nf-white);
           border: 1px solid rgba(255,255,255,0.25);
-          font-family: 'JetBrains Mono', monospace;
+          font-family: 'JetBrains Mono Variable', monospace;
           text-transform: uppercase; letter-spacing: 0.15em;
           font-size: 12px; padding: 14px 22px;
           display: inline-flex; align-items: center; gap: 8px;
@@ -94,7 +93,7 @@ const MechanicDemo = () => {
           transform: translateY(-4px);
         }
         .nf-eyebrow {
-          font-family: 'JetBrains Mono', monospace;
+          font-family: 'JetBrains Mono Variable', monospace;
           font-size: 11px;
           text-transform: uppercase;
           letter-spacing: 0.25em;
@@ -189,7 +188,7 @@ const MechanicDemo = () => {
           <div className="lg:col-span-4 grid grid-cols-3 gap-px" style={{ background: "rgba(255,255,255,0.08)" }}>
             {[
               { v: "15+", l: "años" },
-              { v: "4.9★", l: "Google" },
+              { v: "4.9★", l: "Opiniones" },
               { v: "24h", l: "respuesta" },
             ].map((s) => (
               <div key={s.l} className="p-6 text-center" style={{ background: "var(--nf-asphalt)" }}>
@@ -243,12 +242,9 @@ const MechanicDemo = () => {
               <div className="nf-eyebrow mb-4">— 002 / Garaje</div>
               <h2 className="nf-display text-5xl md:text-6xl">Nuestros trabajos.</h2>
             </div>
-            <a href="#" className="nf-mono text-[11px] uppercase tracking-[0.18em] flex items-center gap-2 hover:text-orange-500" style={{ color: "var(--nf-orange)" }}>
-              Ver Instagram <ChevronRight className="w-3 h-3" />
-            </a>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
             {GALLERY.map((src, i) => (
               <div key={i} className="aspect-square overflow-hidden relative group cursor-pointer">
                 <img src={src} alt={`Trabajo ${i + 1}`} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
@@ -279,7 +275,7 @@ const MechanicDemo = () => {
 
             <div className="space-y-5">
               {[
-                { icon: Phone, label: "Teléfono", value: "+34 600 123 456" },
+                { icon: Phone, label: "Teléfono", value: "+34 600 000 000" },
                 { icon: MapPin, label: "Dirección", value: "C/ del Motor 24, Madrid" },
                 { icon: Clock, label: "Horario", value: "L-V 8:00-19:00 · S 9:00-14:00" },
               ].map((c) => (
@@ -326,14 +322,14 @@ const MechanicDemo = () => {
         <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4 nf-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--nf-mute)" }}>
           <div>© 2025 NitroFix · Todos los derechos reservados</div>
           <Link to="/#demos" className="hover:text-orange-500 flex items-center gap-2">
-            <ArrowLeft className="w-3 h-3" /> Demo de aXory
+            <ArrowLeft className="w-3 h-3" /> Demo de aXory · Negocio ficticio
           </Link>
         </div>
       </footer>
 
       {/* WhatsApp FAB */}
       <a
-        href="https://wa.me/34600123456?text=Hola%20NitroFix"
+        href={whatsappLink("Hola, he visto la demo «NitroFix» y quiero algo así para mi negocio.")}
         target="_blank"
         rel="noreferrer"
         className="fixed bottom-6 right-6 z-50 nf-pulse rounded-full"

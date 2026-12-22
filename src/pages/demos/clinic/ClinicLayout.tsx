@@ -89,10 +89,10 @@ export const ClinicLayout = () => {
           --vc-shadow-md: 0 20px 60px -30px rgba(46,107,83,0.25);
           background: var(--vc-grey-soft);
           color: var(--vc-text);
-          font-family: 'Inter', system-ui, sans-serif;
+          font-family: 'Inter Variable', system-ui, sans-serif;
         }
-        .vc-display { font-family: 'Fraunces', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
-        .vc-mono { font-family: 'JetBrains Mono', monospace; }
+        .vc-display { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+        .vc-mono { font-family: 'JetBrains Mono Variable', monospace; }
         .vc-cta {
           background: var(--vc-mint-dark); color: var(--vc-white);
           padding: 14px 26px; font-size: 13px; font-weight: 500;
@@ -118,7 +118,7 @@ export const ClinicLayout = () => {
         .vc-card:hover { border-color: var(--vc-mint-deep); box-shadow: var(--vc-shadow-md); }
         .vc-card-static { background: var(--vc-white); border: 1px solid var(--vc-line); border-radius: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
         .vc-eyebrow {
-          font-family: 'JetBrains Mono', monospace; font-size: 11px;
+          font-family: 'JetBrains Mono Variable', monospace; font-size: 11px;
           text-transform: uppercase; letter-spacing: 0.22em; color: var(--vc-mint-dark);
         }
         .vc-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.6; pointer-events: none; }
@@ -217,7 +217,7 @@ export const ClinicLayout = () => {
         <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-sm" style={{ color: "var(--vc-mute)" }}>
           <div>© 2025 VitalCenter · Centro médico autorizado</div>
           <Link to="/#demos" className="flex items-center gap-2 hover:text-[var(--vc-mint-dark)]">
-            <ArrowLeft className="w-3 h-3" /> Demo de aXory
+            <ArrowLeft className="w-3 h-3" /> Demo de aXory · Negocio ficticio
           </Link>
         </div>
       </footer>

@@ -183,7 +183,7 @@ export const seoPages: SeoPage[] = [
       { t: "Web para captar clientes: desde 690 €", d: "Una web profesional de una o pocas páginas, adaptada al móvil, con WhatsApp, formulario, SEO local y textos legales. Ideal para bares, comercios, talleres y autónomos." },
       { t: "Web con reservas online: desde 1.490 €", d: "Todo lo anterior más calendario de citas, confirmaciones y recordatorios automáticos. Para peluquerías, clínicas, estética o restaurantes." },
       { t: "Web con asistente de IA: desde 2.890 €", d: "Añade un chatbot con inteligencia artificial que responde a tus clientes 24/7 en la web o en WhatsApp, capta contactos y agenda citas." },
-      { t: "Gastos después de publicarla", d: "Dominio (unos 10–15 € al año) y alojamiento. Te explicamos cada coste antes de empezar; no hay cuotas escondidas." },
+      { t: "Gastos después de publicarla", d: "El primer año, el alojamiento y la configuración del dominio van incluidos. Después pagas el dominio (unos 10–15 € al año) y el alojamiento. Te explicamos cada coste antes de empezar; no hay cuotas escondidas." },
       { t: "Qué encarece una web", d: "Tienda online con muchos productos, varios idiomas, integraciones con programas de gestión o diseños muy a medida." },
     ],
     forWhoTitle: "Antes de pedir presupuesto, ten claro",
@@ -198,7 +198,7 @@ export const seoPages: SeoPage[] = [
     priceNote: "Pago único, sin permanencia. Presupuesto cerrado antes de empezar y primera consulta gratuita.",
     faqs: [
       { q: "¿Por qué hay webs de 200 € y otras de 5.000 €?", a: "Las más baratas suelen ser plantillas que montas tú o que no incluyen textos, SEO ni soporte. Las más caras incluyen desarrollos a medida o tiendas grandes. Para la mayoría de negocios locales, entre 700 y 1.500 € es un rango razonable." },
-      { q: "¿Tengo que pagar una cuota mensual?", a: "Por la web, no: es un pago único. Solo pagas el dominio y el alojamiento, y los servicios externos que decidas añadir." },
+      { q: "¿Tengo que pagar una cuota mensual?", a: "Por la web, no: es un pago único. El primer año incluye el alojamiento y la configuración del dominio. A partir del segundo solo pagas el dominio y el alojamiento, además de los servicios externos que decidas añadir." },
       { q: "¿Cuánto se tarda en hacer una página web?", a: "Una web sencilla, entre dos y tres semanas desde que tenemos tus textos y fotos. Con reservas o IA, entre tres y cinco semanas." },
       { q: "¿Es mejor una web o solo redes sociales?", a: "Lo ideal es tener las dos: las redes te dan visibilidad y la web es donde el cliente confía, te encuentra en Google y te contacta. Una web propia no depende del algoritmo de ninguna red." },
     ],

@@ -46,7 +46,7 @@ const LocalDemo = () => {
       intro="Un agente que contesta WhatsApp y web 24/7, califica leads y agenda. Tu equipo solo trata con clientes ya cerrados."
       heroImg={local}
     >
-      <section className="container-editorial py-20 md:py-28 grid lg:grid-cols-12 gap-10">
+      <section className="container-editorial py-20 md:py-28 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-12 gap-10">
         <div className="lg:col-span-7">
           <span className="label-eyebrow">Conversación en vivo</span>
           <h2 className="font-display text-4xl md:text-5xl mt-4 mb-8">Así suena tu IA.</h2>
@@ -57,7 +57,7 @@ const LocalDemo = () => {
                 <Bot className="h-4 w-4 text-bone" strokeWidth={1.5} />
               </div>
               <div>
-                <div className="font-display text-base leading-tight">Aria · AI Receptionist</div>
+                <div className="font-display text-base leading-tight">Aria · Asistente IA</div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone/50 flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-oxblood-glow animate-pulse" /> en línea
                 </div>
@@ -98,7 +98,7 @@ const LocalDemo = () => {
               <input
                 disabled
                 placeholder="Escribe un mensaje (demo)"
-                className="flex-1 bg-transparent text-sm text-bone/70 placeholder:text-bone/30 focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-sm text-bone/70 placeholder:text-bone/30 focus:outline-none"
               />
               <button className="h-9 w-9 bg-oxblood flex items-center justify-center">
                 <Send className="h-4 w-4 text-bone" strokeWidth={1.5} />
