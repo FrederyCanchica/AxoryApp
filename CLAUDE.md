@@ -49,7 +49,7 @@ Do not publish figures, client names or testimonials that aXory cannot prove. Th
 
 `src/lib/site-config.ts` centralizes brand name, WhatsApp number, Calendly URL, contact email, and the Make.com lead-capture webhook URL (`siteConfig.leadsWebhookUrl`). Forms (e.g. `LeadMagnet.tsx`, `Contact.tsx`) validate input with `zod` then POST JSON directly to that webhook; if the webhook isn't configured they fall back to a `mailto:` link. `whatsappLink(msg?)` builds a `wa.me` deep link using `siteConfig.whatsappNumber`. Update values here rather than hardcoding contact info elsewhere. `siteConfig.legal` and `siteConfig.social` are hidden on the site while empty.
 
-The Botpress chat loads from the two scripts in `index.html` and shows its own bubble; `WhatsAppFab` is positioned to match it. It only works on axory.es (Botpress CORS), not on Vercel previews. Test it as a **new visitor** (no `bp-webchat*` keys in localStorage). `CookieNotice` is informative, because the site sets no analytics or ad cookies. Fonts are self-hosted with Fontsource. Any new third-party host must be added to the CSP in `vercel.json`, and to the privacy and cookie policies if it handles visitor data.
+The Botpress chat loads (`src/lib/chat-consent.ts`) only after the visitor accepts it in `CookieNotice`, and shows its own bubble; `WhatsAppFab` is positioned to match it. It only works on axory.es (Botpress CORS), not on Vercel previews. Test it as a **new visitor** (no `bp-webchat*` keys in localStorage). Any analytics or ad script needs the same consent before loading. Fonts are self-hosted with Fontsource. Any new third-party host must be added to the CSP in `vercel.json`, and to the privacy and cookie policies if it handles visitor data.
 
 ### Testing
 

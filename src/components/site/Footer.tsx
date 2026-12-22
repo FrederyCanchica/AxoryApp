@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { siteConfig, whatsappLink } from "@/lib/site-config";
 import { seoPages } from "@/content/seo-pages";
 import { legalPages } from "@/content/legal-pages";
+import { openCookieSettings } from "@/lib/chat-consent";
 
 export const Footer = () => {
   const { t } = useI18n();
@@ -56,6 +57,7 @@ export const Footer = () => {
           {legalPages.map((p) => (
             <li key={p.slug}><Link to={`/${p.slug}`} className="hover:text-oxblood transition-colors">{p.nav}</Link></li>
           ))}
+          <li><button type="button" onClick={openCookieSettings} className="hover:text-oxblood transition-colors">Configurar cookies</button></li>
         </ul>
       </div>
     </footer>
