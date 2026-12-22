@@ -2,7 +2,7 @@ import { ReactNode, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { FloatingContact } from "@/components/site/FloatingContact";
+import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
@@ -76,7 +76,7 @@ export const DemoLayout = ({ index, kicker, title, intro, heroImg, children }: D
       </section>
 
       <Footer />
-      <FloatingContact />
+      <WhatsAppFab />
     </main>
   );
 };

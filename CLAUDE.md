@@ -24,7 +24,7 @@ There is no separate typecheck script; `tsc` is invoked as part of `vite build`.
 
 ### Two site "zones"
 
-1. **Main landing page** (`src/pages/Index.tsx`) — a single scrolling page composed of section components from `src/components/site/*` (`Hero`, `ProblemSolution`, `Demos`, `Process`, `About`, `Pricing`, `LeadMagnet`, `FAQ`, `Contact`, `Footer`, plus a persistent `FloatingContact` with the chat launcher and `WhatsAppFab`). Routing anchors like `/#demos`, `/#pricing`, `/#contact` are used for in-page navigation from other pages.
+1. **Main landing page** (`src/pages/Index.tsx`) — a single scrolling page composed of section components from `src/components/site/*` (`Hero`, `ProblemSolution`, `Demos`, `Process`, `About`, `Pricing`, `LeadMagnet`, `FAQ`, `Contact`, `Footer`, plus a persistent `WhatsAppFab`). Routing anchors like `/#demos`, `/#pricing`, `/#contact` are used for in-page navigation from other pages.
 2. **Demo pages** (`src/pages/demos/*`) — each is a fully self-contained fictional client site reachable at `/demos/<slug>` (see route table in `src/App.tsx`). Most demos (Tattoo, Barber, Local, Mechanic, Legal, Restaurant, Beauty, LegalPardo) are single large files (100–550+ lines) wrapped in the shared `DemoLayout` component (`src/components/site/DemoLayout.tsx`), which provides a consistent header/hero/CTA-footer shell. The **Clinic demo** (`src/pages/demos/clinic/*`) is the exception: it's a multi-route sub-app with its own `ClinicLayout` (nested `<Route>` with an `Outlet`, own header/footer, own AI-chat widget, own scoped CSS-in-JS design tokens via a `<style>` block with `--vc-*` custom properties) rather than reusing `DemoLayout`. When adding a new demo, prefer the single-file + `DemoLayout` pattern unless the demo genuinely needs multiple sub-routes.
 
 Demo pages intentionally simulate product behavior with local component state and `setTimeout`-driven scripts (e.g. `ClinicLayout`'s scripted AI chat conversation) rather than calling any real backend — there is no server in this repo.
@@ -49,7 +49,7 @@ Do not publish figures, client names or testimonials that aXory cannot prove. Th
 
 `src/lib/site-config.ts` centralizes brand name, WhatsApp number, Calendly URL, contact email, and the Make.com lead-capture webhook URL (`siteConfig.leadsWebhookUrl`). Forms (e.g. `LeadMagnet.tsx`, `Contact.tsx`) validate input with `zod` then POST JSON directly to that webhook; if the webhook isn't configured they fall back to a `mailto:` link. `whatsappLink(msg?)` builds a `wa.me` deep link using `siteConfig.whatsappNumber`. Update values here rather than hardcoding contact info elsewhere. `siteConfig.legal` and `siteConfig.social` are hidden on the site while empty.
 
-The Botpress chat (`src/lib/botpress.ts`, `ChatLauncher.tsx`) loads only after the visitor clicks, so the site needs no cookie banner. Fonts are self-hosted with Fontsource. Any new third-party host must be added to the CSP in `vercel.json`, and to the privacy and cookie policies if it handles visitor data.
+The Botpress chat loads from the two scripts in `index.html` and shows its own bubble; `WhatsAppFab` is positioned to match it. It only works on axory.es (Botpress CORS), not on Vercel previews. Test it as a **new visitor** (no `bp-webchat*` keys in localStorage). `CookieNotice` is informative, because the site sets no analytics or ad cookies. Fonts are self-hosted with Fontsource. Any new third-party host must be added to the CSP in `vercel.json`, and to the privacy and cookie policies if it handles visitor data.
 
 ### Testing
 

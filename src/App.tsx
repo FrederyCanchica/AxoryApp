@@ -9,6 +9,7 @@ import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import SeoLanding from "./pages/SeoLanding.tsx";
 import LegalPage from "./pages/LegalPage.tsx";
+import { CookieNotice } from "@/components/site/CookieNotice";
 import { seoPages } from "./content/seo-pages";
 import { legalPages } from "./content/legal-pages";
 
@@ -80,6 +81,7 @@ const App = () => (
         <BrowserRouter>
           <CanonicalSync />
           <AppRoutes />
+          <CookieNotice />
         </BrowserRouter>
       </TooltipProvider>
     </I18nProvider>

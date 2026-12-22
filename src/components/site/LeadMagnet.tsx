@@ -84,7 +84,6 @@ export const LeadMagnet = () => {
 
           <form
             onSubmit={onSubmit}
-            data-hide-floating
             className="lg:col-span-6 bg-white text-graphite rounded-2xl shadow-elevated p-8 md:p-10 flex flex-col gap-5"
           >
             <Field name="name" label={t("lead.name")} />
