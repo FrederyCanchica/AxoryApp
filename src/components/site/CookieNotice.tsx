@@ -1,31 +1,39 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import {
+  clearChatData,
+  getConsent,
+  isChatLoaded,
+  loadChat,
+  onOpenCookieSettings,
+  saveConsent,
+} from "@/lib/chat-consent";
 
-const KEY = "axory_aviso_cookies";
-
-// Aviso informativo: la web no usa cookies de analítica ni publicidad, así que no hay
-// nada que aceptar o rechazar. Si se añaden, hay que pedir permiso antes de cargarlas.
 export const CookieNotice = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    try {
-      setVisible(!localStorage.getItem(KEY));
-    } catch {
-      setVisible(true);
-    }
+    const consent = getConsent();
+    if (consent === "accepted") loadChat();
+    setVisible(!consent);
+    return onOpenCookieSettings(() => setVisible(true));
   }, []);
 
   if (!visible) return null;
 
-  const close = () => {
+  const accept = () => {
+    saveConsent("accepted");
     setVisible(false);
-    try {
-      localStorage.setItem(KEY, "1");
-    } catch {
-      // Sin almacenamiento, el aviso volverá a salir en la próxima visita.
-    }
+    loadChat();
+  };
+
+  const reject = () => {
+    saveConsent("rejected");
+    setVisible(false);
+    clearChatData();
+    // Un chat ya cargado solo se quita recargando.
+    if (isChatLoaded()) window.location.reload();
   };
 
   // En móvil no debe pasar de ~100px de alto: encima está el botón de WhatsApp.
@@ -33,17 +41,22 @@ export const CookieNotice = () => {
     <div
       role="region"
       aria-label="Aviso de cookies"
-      className="fixed inset-x-3 bottom-3 z-50 flex items-center gap-3 rounded-2xl border border-graphite/10 bg-white px-4 py-3 text-graphite shadow-elevated md:right-auto md:left-6 md:bottom-6 md:max-w-md md:p-5"
+      className="fixed inset-x-2 bottom-2 z-50 rounded-2xl border border-graphite/10 bg-white px-4 py-2.5 text-graphite shadow-elevated md:right-auto md:left-6 md:bottom-6 md:max-w-sm md:p-5"
     >
       <p className="text-xs leading-snug md:text-sm">
-        Solo usamos cookies técnicas, sin publicidad ni analítica.{" "}
+        El chat (Botpress) guarda datos en tu navegador. ¿Lo activamos?{" "}
         <Link to="/politica-de-cookies" className="underline">
           Más información
         </Link>
       </p>
-      <Button variant="pill" size="pillSm" onClick={close} className="shrink-0">
-        Entendido
-      </Button>
+      <div className="mt-2 grid grid-cols-2 gap-2 md:mt-4">
+        <Button variant="pillOutline" size="pillSm" onClick={reject} className="h-9">
+          Rechazar
+        </Button>
+        <Button variant="pillOutline" size="pillSm" onClick={accept} className="h-9">
+          Aceptar
+        </Button>
+      </div>
     </div>
   );
 };

@@ -75,12 +75,11 @@ export const legalPages: LegalPage[] = [
     title: "Política de cookies | aXory",
     description: "Qué guarda axory.es en tu navegador, qué servicios de terceros se cargan y cuándo.",
     sections: [
-      { h: "En resumen", p: ["Esta web no usa cookies de publicidad ni de analítica. Solo guarda lo necesario para que funcione y para darte los servicios que tú abres, como el chat o el calendario."] },
+      { h: "En resumen", p: ["Esta web no usa cookies de publicidad ni de analítica. El chat, que es un servicio externo, solo se carga si lo aceptas en el aviso. Si lo rechazas, la web funciona igual y puedes escribirnos por WhatsApp, email o formulario."] },
       {
         h: "Qué se guarda al navegar",
         list: [
-          "axory_aviso_cookies (localStorage): recuerda que has cerrado el aviso de cookies.",
-          "Botpress, el chat de la web: se carga al entrar. Guarda dos datos técnicos sobre el estado del chat (claves que empiezan por bp-webchat) y crea una sesión anónima en sus servidores. Botpress y Google Fonts, que aporta la letra del chat, reciben tu dirección IP.",
+          "axory_cookies (localStorage): recuerda si has aceptado o rechazado el chat.",
           "mr_showroom_expanded (sessionStorage): recuerda si has desplegado todas las demos. Se borra al cerrar la pestaña.",
           "Cloudflare: puede usar cookies técnicas de seguridad, como __cf_bm o cf_clearance, para distinguir a las personas de los bots.",
         ],
@@ -88,11 +87,12 @@ export const legalPages: LegalPage[] = [
       {
         h: "Qué se guarda solo si lo activas",
         list: [
-          "Botpress, al abrir el chat: guarda en tu navegador un identificador y el historial de la conversación (claves que empiezan por bp-webchat).",
+          "Botpress, al aceptar el chat: guarda datos técnicos en tu navegador y crea una sesión anónima en sus servidores. Al abrirlo, guarda también un identificador y el historial de la conversación (claves que empiezan por bp-webchat). Botpress y Google Fonts, que aporta la letra del chat, reciben tu dirección IP.",
           "Calendly, al abrir el calendario de llamadas: puede usar sus propias cookies.",
           "OpenStreetMap, al pulsar «Ver mapa» en una de las demos: puede usar cookies técnicas.",
         ],
       },
+      { h: "Cómo cambiar de opinión", p: ["Pulsa «Configurar cookies» al pie de la web para aceptar o rechazar el chat cuando quieras. Si lo rechazas, borramos de tu navegador los datos que haya guardado."] },
       { h: "Cómo borrarlas", p: ["Puedes eliminar o bloquear las cookies y los datos guardados desde los ajustes de privacidad de tu navegador. Si lo haces, la web seguirá funcionando, aunque perderás el historial del chat."] },
       { h: "Cambios", p: ["Si en el futuro añadimos analítica u otras cookies que requieran permiso, te lo pediremos antes de activarlas y actualizaremos esta página."] },
     ],
