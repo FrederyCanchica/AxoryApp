@@ -11,7 +11,7 @@ import { LeadMagnet } from "@/components/site/LeadMagnet";
 import { FAQ } from "@/components/site/FAQ";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
-import { FloatingContact } from "@/components/site/FloatingContact";
+import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { useCursorGlow } from "@/hooks/use-cursor-glow";
 import { HOME_SEO, organizationLd } from "@/content/seo-pages";
 import { SeoLinks } from "@/components/site/SeoLinks";
@@ -55,7 +55,7 @@ const Index = () => {
       <Contact />
       <SeoLinks />
       <Footer />
-      <FloatingContact />
+      <WhatsAppFab />
     </main>
   );
 };

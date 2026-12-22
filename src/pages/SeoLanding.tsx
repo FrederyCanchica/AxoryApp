@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { FloatingContact } from "@/components/site/FloatingContact";
+import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { Button } from "@/components/ui/button";
 import { siteConfig, whatsappLink } from "@/lib/site-config";
 import { HOME_SEO, seoPageBySlug, type SeoPage } from "@/content/seo-pages";
@@ -143,7 +143,7 @@ const SeoLanding = ({ slug }: { slug: string }) => {
       </section>
 
       <Footer />
-      <FloatingContact />
+      <WhatsAppFab />
     </main>
   );
 };

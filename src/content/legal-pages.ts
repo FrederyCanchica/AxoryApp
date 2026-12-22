@@ -74,10 +74,12 @@ export const legalPages: LegalPage[] = [
     title: "Política de cookies | aXory",
     description: "Qué guarda axory.es en tu navegador, qué servicios de terceros se cargan y cuándo.",
     sections: [
-      { h: "En resumen", p: ["Esta web no usa cookies de publicidad ni de analítica. Por eso no verás un aviso de cookies al entrar. Los servicios de terceros que sí pueden guardar información solo se cargan cuando tú los abres."] },
+      { h: "En resumen", p: ["Esta web no usa cookies de publicidad ni de analítica. Solo guarda lo necesario para que funcione y para darte los servicios que tú abres, como el chat o el calendario."] },
       {
         h: "Qué se guarda al navegar",
         list: [
+          "axory_aviso_cookies (localStorage): recuerda que has cerrado el aviso de cookies.",
+          "Botpress, el chat de la web: al cargar la página prepara el chat y guarda datos técnicos vacíos, sin identificarte (claves que empiezan por bp-webchat).",
           "mr_showroom_expanded (sessionStorage): recuerda si has desplegado todas las demos. Se borra al cerrar la pestaña.",
           "Cloudflare: puede usar cookies técnicas de seguridad, como __cf_bm o cf_clearance, para distinguir a las personas de los bots.",
         ],
@@ -85,7 +87,7 @@ export const legalPages: LegalPage[] = [
       {
         h: "Qué se guarda solo si lo activas",
         list: [
-          "Botpress, al pulsar «Abrir chat»: guarda en tu navegador un identificador y el historial de la conversación (claves que empiezan por bp-webchat).",
+          "Botpress, al abrir el chat: guarda en tu navegador un identificador y el historial de la conversación (claves que empiezan por bp-webchat).",
           "Calendly, al abrir el calendario de llamadas: puede usar sus propias cookies.",
           "OpenStreetMap, al pulsar «Ver mapa» en una de las demos: puede usar cookies técnicas.",
         ],

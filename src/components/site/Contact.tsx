@@ -45,7 +45,6 @@ export const Contact = () => {
   return (
     <section
       id="contact"
-      data-hide-floating
       className="noise-overlay text-bone py-24 md:py-36 relative overflow-hidden"
       style={{ background: "#14213D", isolation: "isolate" }}
     >
