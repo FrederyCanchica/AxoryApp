@@ -27,15 +27,15 @@ const SERVICES: Service[] = [
 ];
 
 const STAFF = [
-  { name: "Claudia Renaud", role: "Esteticista facial · directora", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" },
-  { name: "Marta Vidal", role: "Especialista láser & cuerpo", img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" },
-  { name: "Sofía Reig", role: "Manicurista · pedicurista", img: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400&q=80" },
+  { name: "Claudia Renaud", role: "Esteticista facial · directora", img: "/demos-img/photo-1573496359142.jpg" },
+  { name: "Marta Vidal", role: "Especialista láser & cuerpo", img: "/demos-img/photo-1438761681033.jpg" },
+  { name: "Sofía Reig", role: "Manicurista · pedicurista", img: "/demos-img/photo-1531123897727.jpg" },
 ];
 
 const TESTIMONIALS = [
-  { name: "Lucía Marín", text: "Llevo dos años yendo cada cuatro semanas. Claudia tiene unas manos prodigiosas y la app me avisa siempre la noche antes. Cero esfuerzo.", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" },
-  { name: "Andrea Solé", text: "El láser ha sido la mejor inversión. Marta me explicó todo con calma y los resultados después de 5 sesiones son increíbles.", img: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&q=80" },
-  { name: "Carmen Olivares", text: "Reservo desde el móvil en 30 segundos. Y si tengo que cambiar la cita, lo hago yo misma sin llamar a nadie. Justo lo que necesitaba.", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80" },
+  { name: "Lucía Marín", text: "Llevo dos años yendo cada cuatro semanas. Claudia tiene unas manos prodigiosas y la app me avisa siempre la noche antes. Cero esfuerzo.", img: "/demos-img/photo-1494790108377.jpg" },
+  { name: "Andrea Solé", text: "El láser ha sido la mejor inversión. Marta me explicó todo con calma y los resultados después de 5 sesiones son increíbles.", img: "/demos-img/photo-1487412720507.jpg" },
+  { name: "Carmen Olivares", text: "Reservo desde el móvil en 30 segundos. Y si tengo que cambiar la cita, lo hago yo misma sin llamar a nadie. Justo lo que necesitaba.", img: "/demos-img/photo-1544005313.jpg" },
 ];
 
 const SLOTS = ["09:30", "11:00", "12:30", "16:00", "17:30", "19:00"];

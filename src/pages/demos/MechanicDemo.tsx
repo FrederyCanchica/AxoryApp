@@ -14,10 +14,10 @@ const SERVICES = [
 ];
 
 const GALLERY = [
-  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&q=80",
-  "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900&q=80",
-  "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=900&q=80",
-  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80",
+  "/demos-img/photo-1492144534655.jpg",
+  "/demos-img/photo-1486262715619.jpg",
+  "/demos-img/photo-1507136566006.jpg",
+  "/demos-img/photo-1503376780353.jpg",
 ];
 
 const MechanicDemo = () => {

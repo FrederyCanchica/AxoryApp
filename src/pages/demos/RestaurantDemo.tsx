@@ -68,14 +68,14 @@ const TAG_META = {
 } as const;
 
 const GALLERY = [
-  { src: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80", h: "tall" },
-  { src: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=80", h: "short" },
-  { src: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=900&q=80", h: "short" },
-  { src: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=80", h: "tall" },
-  { src: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=900&q=80", h: "short" },
-  { src: "https://images.unsplash.com/photo-1432139509613-5c4255815697?w=900&q=80", h: "tall" },
-  { src: "https://images.unsplash.com/photo-1544025162-d76694265947?w=900&q=80", h: "short" },
-  { src: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900&q=80", h: "tall" },
+  { src: "/demos-img/photo-1414235077428.jpg", h: "tall" },
+  { src: "/demos-img/photo-1559339352.jpg", h: "short" },
+  { src: "/demos-img/photo-1551218808.jpg", h: "short" },
+  { src: "/demos-img/photo-1565299624946.jpg", h: "tall" },
+  { src: "/demos-img/photo-1467003909585.jpg", h: "short" },
+  { src: "/demos-img/photo-1432139509613.jpg", h: "tall" },
+  { src: "/demos-img/photo-1544025162.jpg", h: "short" },
+  { src: "/demos-img/photo-1555939594.jpg", h: "tall" },
 ];
 
 const HOURS = [
@@ -324,7 +324,7 @@ const RestaurantDemo = () => {
           <div className="lg:col-span-5">
             <div className="aspect-[4/5] overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=900&q=80"
+                src="/demos-img/photo-1577219491135.jpg"
                 alt="Chef Marco Olivares"
                 className="w-full h-full object-cover"
                 loading="lazy"
